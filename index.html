@@ -4042,8 +4042,11 @@ function renderRegistry() {
     return
   }
   if (empty) empty.style.display = 'none'
-  tbody.innerHTML = PATIENTS.map(p => `
-    <tr onclick="viewPatient('${p.uhid}')">
+  tbody.innerHTML = PATIENTS.map(p => {
+    const pid = p.id || p.uhid
+    const safePid = String(pid).replace(/'/g, '&#39;')
+    return `
+    <tr onclick="viewPatient('${safePid}')">
       <td class="uhid">${p.uhid}</td>
       <td class="patient-name">${p.name}</td>
       <td>${p.ageSex||''}</td>
@@ -4051,10 +4054,11 @@ function renderRegistry() {
       <td>${p.allergy ? '<span class="badge badge-danger">⚠ '+p.allergy+'</span>' : '<span style="color:var(--text-muted)">None</span>'}</td>
       <td>${p.lastVisit||''}</td>
       <td style="white-space:nowrap" onclick="event.stopPropagation()">
-        <button class="btn btn-ghost btn-sm" onclick="viewPatient('${p.uhid}')">View</button>
-        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeletePatient('${p.uhid}')">Delete</button>
+        <button class="btn btn-ghost btn-sm" onclick="viewPatient('${safePid}')">View</button>
+        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeletePatient('${safePid}')">Delete</button>
       </td>
-    </tr>`).join('')
+    </tr>`
+  }).join('')
 }
 
 function renderLabTable() {
@@ -4455,8 +4459,8 @@ function filterRegistry(q) {
     row.style.display = (!q || row.textContent.toLowerCase().includes(q)) ? '' : 'none'
   })
 }
-function viewPatient(uhid) {
-  const p = PATIENTS.find(x => x.uhid === uhid)
+function viewPatient(identifier) {
+  const p = PATIENTS.find(x => String(x.id) === String(identifier) || String(x.uhid) === String(identifier))
   if(!p) return
   document.getElementById('profile-modal-title').textContent = '👤 ' + p.name
 
@@ -5239,7 +5243,24 @@ function renderAllDrugSuggestions() {
 
 // ─── UHID generator ──────────────────────────────────────────────────
 let uhidCounter = 400
-function genUHID(){ return 'MH-2024-' + String(++uhidCounter).padStart(5,'0') }
+function _seedUhidCounter() {
+  // Seed counter from highest existing UHID number for the current year
+  var yr = String(new Date().getFullYear())
+  var max = 400
+  if (typeof PATIENTS !== 'undefined') {
+    PATIENTS.forEach(function(p) {
+      if (p.uhid && p.uhid.startsWith('MH-' + yr + '-')) {
+        var num = parseInt(p.uhid.split('-')[2], 10)
+        if (!isNaN(num) && num > max) max = num
+      }
+    })
+  }
+  uhidCounter = max
+}
+function genUHID(){
+  _seedUhidCounter()
+  return 'MH-' + new Date().getFullYear() + '-' + String(++uhidCounter).padStart(5,'0')
+}
 let visitCounter = 100
 function genVisitId(){ return 'V' + String(++visitCounter).padStart(3,'0') }
 
@@ -5254,6 +5275,7 @@ async function savePatientToSupabase(patientObj) {
       method:'POST',
       headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Prefer':'return=minimal'},
       body: JSON.stringify({
+        id: patientObj.id || undefined,
         uhid: patientObj.uhid,
         name: patientObj.name,
         age: patientObj.age,
@@ -5291,7 +5313,9 @@ function registerPatient(){
   document.getElementById('patient-modal').classList.remove('open')
 
   // Add to in-memory PATIENTS array (enables View modal + global search)
+  const ptId = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now())
   const newPt = {
+    id: ptId,
     name, uhid, phone, ageSex, cc:visitCC, visitId, age, gender, preg:ps, allergy,
     lastVisit: today,
     visits:[{date:today, cc:visitCC, dr:clinicSettings.name||DEFAULT_SETTINGS.name}]
@@ -5301,15 +5325,8 @@ function registerPatient(){
   if(typeof refreshPatientDropdowns === 'function') refreshPatientDropdowns()
   if(typeof updateDashboardStats === 'function') updateDashboardStats()
 
-  // Add to Patient Registry table
-  const regTbody = document.getElementById('registry-tbody')
-  if(regTbody){
-    const tr = document.createElement('tr')
-    const safeUhid = uhid.replace(/'/g,'&#39;')
-    tr.innerHTML=`<td class="uhid">${uhid}</td><td class="patient-name">${name}</td><td>${ageSex}</td><td>${phone.replace(/(\d{5})(\d{5})/,'$1 $2')}</td><td>${today}</td>
-      <td><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();viewPatient('${safeUhid}')">View</button></td>`
-    regTbody.prepend(tr)
-  }
+  // Refresh Patient Registry table (re-render keeps columns consistent)
+  if(typeof renderRegistry === 'function') renderRegistry()
 
   // Add to OPD queue table
   const opdTbody = document.querySelector('#screen-opd table tbody')
