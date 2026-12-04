@@ -302,24 +302,6 @@
       padding: 16px;
     }
 
-    .stat-card.kpi-clickable {
-      cursor: pointer;
-      transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease, background .15s ease;
-      user-select: none;
-    }
-
-    .stat-card.kpi-clickable:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, .10);
-    }
-
-    .stat-card.kpi-clickable.kpi-active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(37, 99, 235, .22);
-      background: var(--accent-light);
-    }
-
     .row-select-cb,
     .select-all-cb {
       width: 15px;
@@ -4038,26 +4020,22 @@
         <!-- OPD LIST -->
         <div class="screen active" id="screen-opd">
           <div class="stats-row">
-            <div class="stat-card kpi-clickable kpi-active" data-kpi-group="opd" data-kpi-filter="all"
-              onclick="setOpdFilter('all')">
+            <div class="stat-card">
               <div class="stat-label">Total Visits Today</div>
               <div class="stat-val" id="stat-opd-total">0</div>
               <div class="stat-sub">Registered today</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="opd" data-kpi-filter="waiting"
-              onclick="setOpdFilter('waiting')">
+            <div class="stat-card">
               <div class="stat-label">Waiting</div>
               <div class="stat-val" id="stat-opd-waiting" style="color:var(--warning)">0</div>
               <div class="stat-sub">In queue</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="opd" data-kpi-filter="inprogress"
-              onclick="setOpdFilter('inprogress')">
+            <div class="stat-card">
               <div class="stat-label">In Progress</div>
               <div class="stat-val" id="stat-opd-inprogress" style="color:var(--accent)">0</div>
               <div class="stat-sub">With doctor now</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="opd" data-kpi-filter="completed"
-              onclick="setOpdFilter('completed')">
+            <div class="stat-card">
               <div class="stat-label">Completed</div>
               <div class="stat-val" id="stat-opd-done" style="color:var(--success)">0</div>
               <div class="stat-sub">Today</div>
@@ -4395,20 +4373,17 @@
         <!-- PATIENTS -->
         <div class="screen" id="screen-patients">
           <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
-            <div class="stat-card kpi-clickable kpi-active" data-kpi-group="registry" data-kpi-filter="all"
-              onclick="setRegistryFilter('all')">
+            <div class="stat-card">
               <div class="stat-label">Total Patients</div>
               <div class="stat-val" id="stat-total-patients">0</div>
               <div class="stat-sub">Registered</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="registry" data-kpi-filter="month"
-              onclick="setRegistryFilter('month')">
+            <div class="stat-card">
               <div class="stat-label">New This Month</div>
               <div class="stat-val" id="stat-new-month">0</div>
               <div class="stat-sub" id="stat-month-label">This Month</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="registry" data-kpi-filter="today"
-              onclick="setRegistryFilter('today')">
+            <div class="stat-card">
               <div class="stat-label">Active Today</div>
               <div class="stat-val" id="stat-active-today">0</div>
               <div class="stat-sub">In OPD queue</div>
@@ -4454,23 +4429,19 @@
         <!-- LAB -->
         <div class="screen" id="screen-lab">
           <div class="stats-row">
-            <div class="stat-card kpi-clickable kpi-active" data-kpi-group="lab" data-kpi-filter="all"
-              onclick="setLabFilter('all')">
+            <div class="stat-card">
               <div class="stat-label">Total Orders Today</div>
               <div class="stat-val" id="stat-lab-total">0</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="lab" data-kpi-filter="Pending"
-              onclick="setLabFilter('Pending')">
+            <div class="stat-card">
               <div class="stat-label">Pending</div>
               <div class="stat-val" id="stat-lab-pending" style="color:var(--warning)">0</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="lab" data-kpi-filter="In Progress"
-              onclick="setLabFilter('In Progress')">
+            <div class="stat-card">
               <div class="stat-label">In Progress</div>
               <div class="stat-val" id="stat-lab-inprogress" style="color:var(--accent)">0</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="lab" data-kpi-filter="Completed"
-              onclick="setLabFilter('Completed')">
+            <div class="stat-card">
               <div class="stat-label">Completed</div>
               <div class="stat-val" id="stat-lab-done" style="color:var(--success)">0</div>
             </div>
@@ -4510,27 +4481,23 @@
         <!-- APPOINTMENTS -->
         <div class="screen" id="screen-appointments">
           <div class="stats-row">
-            <div class="stat-card kpi-clickable kpi-active" data-kpi-group="appt" data-kpi-filter="all"
-              onclick="setApptFilter('all')">
+            <div class="stat-card">
               <div class="stat-label">Total Appointments</div>
               <div class="stat-val" id="stat-appt-total" data-appt-stat="total">0</div>
               <div class="stat-sub">Today's schedule</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="appt" data-kpi-filter="Waiting"
-              onclick="setApptFilter('Waiting')">
+            <div class="stat-card">
               <div class="stat-label">Waiting</div>
               <div class="stat-val" id="stat-appt-waiting" data-appt-stat="waiting" style="color:var(--warning)">0</div>
               <div class="stat-sub">In queue</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="appt" data-kpi-filter="In Progress"
-              onclick="setApptFilter('In Progress')">
+            <div class="stat-card">
               <div class="stat-label">In Progress</div>
               <div class="stat-val" id="stat-appt-inprogress" data-appt-stat="progress" style="color:var(--accent)">0
               </div>
               <div class="stat-sub">With doctor</div>
             </div>
-            <div class="stat-card kpi-clickable" data-kpi-group="appt" data-kpi-filter="Completed"
-              onclick="setApptFilter('Completed')">
+            <div class="stat-card">
               <div class="stat-label">Completed</div>
               <div class="stat-val" id="stat-appt-done" data-appt-stat="completed" style="color:var(--success)">0</div>
               <div class="stat-sub">Finished</div>
@@ -4554,7 +4521,6 @@
                   <th>Type</th>
                   <th>Doctor</th>
                   <th>Status / Action</th>
-                  <th>Del</th>
                 </tr>
               </thead>
               <tbody id="appt-tbody">
@@ -7239,7 +7205,8 @@
     ]
 
     // In-memory store for lab orders — starts empty, loaded from localStorage per user
-    const LAB_ORDERS = []
+    var LAB_ORDERS = []
+    var VISITS = window.VISITS || []
     let labOrderCounter = 0
     let _labPriority = 'Routine'
     let _currentLabId = null
@@ -7461,11 +7428,7 @@
       } catch (e) { }
     }
 
-    // ── Live Date & Filter Helpers ─────────────────────────────────────────────
-    let _opdFilter = 'all'
-    let _registryFilter = 'all'
-    let _labFilter = 'all'
-    let _apptFilter = 'all'
+    // ── Live Date Helpers ──────────────────────────────────────────────────────
 
     function formatShortDate(d) {
       return (d || new Date()).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
@@ -7504,32 +7467,6 @@
         if (!isNaN(dt.getTime()) && dt.getMonth() === now.getMonth() && dt.getFullYear() === now.getFullYear()) return true
       }
       return false
-    }
-
-    function syncKpiActiveState(group, activeVal) {
-      document.querySelectorAll('.stat-card[data-kpi-group="' + group + '"]').forEach(card => {
-        card.classList.toggle('kpi-active', card.getAttribute('data-kpi-filter') === activeVal)
-      })
-    }
-    function setOpdFilter(filter) {
-      _opdFilter = (_opdFilter === filter && filter !== 'all') ? 'all' : filter
-      syncKpiActiveState('opd', _opdFilter)
-      renderOPDQueue()
-    }
-    function setRegistryFilter(filter) {
-      _registryFilter = (_registryFilter === filter && filter !== 'all') ? 'all' : filter
-      syncKpiActiveState('registry', _registryFilter)
-      renderRegistry()
-    }
-    function setLabFilter(filter) {
-      _labFilter = (_labFilter === filter && filter !== 'all') ? 'all' : filter
-      syncKpiActiveState('lab', _labFilter)
-      renderLabTable()
-    }
-    function setApptFilter(filter) {
-      _apptFilter = (_apptFilter === filter && filter !== 'all') ? 'all' : filter
-      syncKpiActiveState('appt', _apptFilter)
-      renderApptTable()
     }
 
     // ── Multi-Select & Bulk Delete Helpers ─────────────────────────────────────
@@ -7598,6 +7535,7 @@
         PATIENTS = PATIENTS.filter(p => !idSet.has(String(p.id)) && !uhidSet.has(String(p.uhid)))
         LAB_ORDERS = LAB_ORDERS.filter(o => !uhidSet.has(String(o.uhid)))
         APPOINTMENTS = APPOINTMENTS.filter(a => !uhidSet.has(String(a.uhid)))
+        if (Array.isArray(VISITS)) VISITS = VISITS.filter(v => !uhidSet.has(String(v.uhid)))
 
         savePatients(); saveLabOrders(); saveAppointments()
         if (typeof renderRegistry === 'function') renderRegistry()
@@ -7626,13 +7564,14 @@
       if (tableKey === 'opd') {
         const uhidSet = new Set(ids.map(String))
         PATIENTS.forEach(p => {
-          if (uhidSet.has(String(p.uhid))) {
+          if (uhidSet.has(String(p.uhid)) || uhidSet.has(String(p.id)) || uhidSet.has(String(p.visitId))) {
             p._inQueue = false
             p._inProgress = false
             p._visitDone = false
             p._removedFromOpdToday = true
           }
         })
+        if (Array.isArray(VISITS)) VISITS = VISITS.filter(v => !uhidSet.has(String(v.uhid)) && !uhidSet.has(String(v.id)) && !uhidSet.has(String(v.visitId)))
         savePatients()
         if (typeof renderOPDQueue === 'function') renderOPDQueue()
         if (typeof updateOPDStats === 'function') updateOPDStats()
@@ -7644,7 +7583,10 @@
 
       if (tableKey === 'lab') {
         const idSet = new Set(ids.map(String))
-        LAB_ORDERS = LAB_ORDERS.filter(o => !idSet.has(String(o.id)))
+        LAB_ORDERS = LAB_ORDERS.filter(o => {
+          const oid = String(o.id != null ? o.id : (o.orderId != null ? o.orderId : o.order_id))
+          return !idSet.has(oid)
+        })
         saveLabOrders()
         if (typeof renderLabTable === 'function') renderLabTable()
         if (typeof updateLabStats === 'function') updateLabStats()
@@ -7655,7 +7597,10 @@
 
       if (tableKey === 'appt') {
         const idSet = new Set(ids.map(String))
-        APPOINTMENTS = APPOINTMENTS.filter(a => !idSet.has(String(a.id)))
+        APPOINTMENTS = APPOINTMENTS.filter(a => {
+          const aid = String(a.id != null ? a.id : a.appointmentId)
+          return !idSet.has(aid)
+        })
         saveAppointments()
         if (typeof renderApptTable === 'function') renderApptTable()
         if (typeof updateApptStats === 'function') updateApptStats()
@@ -7691,12 +7636,7 @@
       const q = (document.getElementById('opd-search')?.value || '').trim().toLowerCase()
       const active = PATIENTS.filter(p => {
         if (p._removedFromOpdToday) return false
-        const inOpdToday = p._inQueue || p._inProgress || (p._visitDone && isVisitToday(p, now))
-        if (!inOpdToday) return false
-        if (_opdFilter === 'waiting') return p._inQueue && !p._inProgress && !p._visitDone
-        if (_opdFilter === 'inprogress') return p._inProgress && !p._visitDone
-        if (_opdFilter === 'completed') return p._visitDone && isVisitToday(p, now)
-        return true
+        return p._inQueue || p._inProgress || (p._visitDone && isVisitToday(p, now))
       }).filter(p => {
         if (!q) return true
         return [p.uhid, p.name, p.ageSex, p.cc, p.allergy].some(v => String(v || '').toLowerCase().includes(q))
@@ -7736,11 +7676,8 @@
       const empty = document.getElementById('registry-empty-state')
       if (!tbody) return
       updateDashboardStats()
-      const now = new Date()
       const q = (document.getElementById('registry-search')?.value || '').trim().toLowerCase()
       const filtered = PATIENTS.filter(p => {
-        if (_registryFilter === 'month' && !isVisitThisMonth(p, now)) return false
-        if (_registryFilter === 'today' && !(p._inQueue || p._inProgress || isVisitToday(p, now))) return false
         if (!q) return true
         return [p.uhid, p.name, p.ageSex, p.phone, p.allergy, p.lastVisit].some(v => String(v || '').toLowerCase().includes(q))
       })
@@ -7786,24 +7723,24 @@
           const el = document.getElementById(id); if (el) el.textContent = v
         })
       if (!tbody) return
-      const filtered = LAB_ORDERS.filter(o => _labFilter === 'all' || o.status === _labFilter)
-      if (!filtered.length) {
+      if (!LAB_ORDERS.length) {
         tbody.innerHTML = ''
         if (empty) empty.style.display = 'block'
       } else {
         if (empty) empty.style.display = 'none'
-        tbody.innerHTML = filtered.map(o => {
+        tbody.innerHTML = LAB_ORDERS.map(o => {
           const badgeCls = o.status === 'Completed' ? 'badge-success' : o.status === 'In Progress' ? 'badge-blue' : 'badge-warning'
           const priCls = o.priority === 'Urgent' ? 'badge-danger' : 'badge-gray'
-          const safeOid = String(o.id).replace(/'/g, '&#39;')
+          const oid = o.id != null ? o.id : (o.orderId != null ? o.orderId : o.order_id)
+          const safeOid = String(oid).replace(/'/g, '&#39;')
           return `<tr onclick="openLabDetail('${safeOid}')">
         <td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" class="row-select-cb" data-table="lab" data-id="${safeOid}" onchange="updateBulkDeleteUI('lab')" /></td>
-        <td class="uhid">${o.id}</td>
+        <td class="uhid">${oid}</td>
         <td class="patient-name" onclick="event.stopPropagation();viewPatient('${String(o.uhid || '').replace(/'/g, '&#39;')}')">${o.patient}</td>
         <td>${(o.tests || []).join(', ')}</td>
         <td><span class="badge ${priCls}">${o.priority}</span></td>
         <td>${o.orderedBy || ''}</td>
-        <td><span id="lab-status-${o.id}" class="badge ${badgeCls}">${o.status}</span></td>
+        <td><span id="lab-status-${oid}" class="badge ${badgeCls}">${o.status}</span></td>
         <td onclick="event.stopPropagation()" style="white-space:nowrap">
           <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeleteLabOrder('${safeOid}')">Delete</button>
         </td>
@@ -7818,28 +7755,26 @@
       const empty = document.getElementById('appt-empty-state')
       if (typeof updateApptStats === 'function') updateApptStats()
       if (!tbody) return
-      const filtered = APPOINTMENTS.filter(a => _apptFilter === 'all' || a.status === _apptFilter)
-      if (!filtered.length) {
+      if (!APPOINTMENTS.length) {
         tbody.innerHTML = ''
         if (empty) empty.style.display = 'block'
         updateBulkDeleteUI('appt')
         return
       }
       if (empty) empty.style.display = 'none'
-      tbody.innerHTML = filtered.map(a => {
+      tbody.innerHTML = APPOINTMENTS.map(a => {
         const badgeCls = a.status === 'Completed' ? 'badge-success' : a.status === 'In Progress' ? 'badge-blue' : 'badge-warning'
-        const safeAid = String(a.id).replace(/'/g, '&#39;')
+        const aid = a.id != null ? a.id : a.appointmentId
+        const safeAid = String(aid).replace(/'/g, '&#39;')
         const safeUhid = a.uhid ? String(a.uhid).replace(/'/g, '&#39;') : ''
         const emrBtn = (a.status !== 'Completed' && safeUhid) ? `<button class="btn btn-primary btn-sm" style="margin-left:6px;font-size:11px;padding:3px 8px" onclick="startConsultation('${safeUhid}')">▶ EMR</button>` : ''
+        const delBtn = `<button class="btn btn-sm" style="margin-left:6px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="event.stopPropagation();forceDeleteAppointment('${safeAid}')">Delete</button>`
         return `<tr>
       <td style="text-align:center" onclick="event.stopPropagation()"><input type="checkbox" class="row-select-cb" data-table="appt" data-id="${safeAid}" onchange="updateBulkDeleteUI('appt')" /></td>
       <td><b>${a.time || ''}</b></td>
       <td class="appt-patient-name" ${safeUhid ? `onclick="viewPatient('${safeUhid}')"` : ''}>${a.patient}</td>
       <td>${a.age || ''}</td><td>${a.type || ''}</td><td>${a.doctor || ''}</td>
-      <td style="white-space:nowrap"><span class="badge ${badgeCls} appt-status-badge" data-id="${a.id}" onclick="cycleApptStatus('${safeAid}',this)">${a.status}</span>${emrBtn}</td>
-      <td onclick="event.stopPropagation()" style="white-space:nowrap">
-        <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeleteAppointment('${safeAid}')">Delete</button>
-      </td>
+      <td style="white-space:nowrap"><span class="badge ${badgeCls} appt-status-badge" data-id="${aid}" onclick="cycleApptStatus('${safeAid}',this)">${a.status}</span>${emrBtn}${delBtn}</td>
     </tr>`
       }).join('')
       updateBulkDeleteUI('appt')
@@ -7857,19 +7792,23 @@
     // Internal: fire Supabase DELETE and log errors — never awaited by callers
     function _sbFireDelete(table, column, value) {
       if (!SUPABASE_KEY) return
-      fetch(
-        SUPABASE_URL + '/rest/v1/' + table + '?' + column + '=eq.' + encodeURIComponent(String(value)),
-        {
-          method: 'DELETE',
-          headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' }
-        }
-      ).then(function (res) {
-        if (!res.ok) res.text().then(function (t) {
-          console.error('Supabase DELETE ' + table + ' [' + column + '=' + value + '] ' + res.status + ':', t)
+      try {
+        fetch(
+          SUPABASE_URL + '/rest/v1/' + table + '?' + column + '=eq.' + encodeURIComponent(String(value)),
+          {
+            method: 'DELETE',
+            headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' }
+          }
+        ).then(function (res) {
+          if (!res.ok) res.text().then(function (t) {
+            console.error('Supabase DELETE ' + table + ' [' + column + '=' + value + '] ' + res.status + ':', t)
+          })
+        }).catch(function (e) {
+          console.error('Supabase DELETE ' + table + ' [' + column + '=' + value + '] error:', e.message)
         })
-      }).catch(function (e) {
-        console.error('Supabase DELETE ' + table + ' [' + column + '=' + value + '] error:', e.message)
-      })
+      } catch (e) {
+        console.error('Supabase DELETE ' + table + ' error:', e.message)
+      }
     }
 
     window.forceDeletePatient = function (identifier) {
@@ -7889,6 +7828,7 @@
       PATIENTS = PATIENTS.filter(function (p) { return String(p.uhid) !== targetUhid && (!targetId || String(p.id) !== targetId) })
       LAB_ORDERS = LAB_ORDERS.filter(function (o) { return String(o.uhid) !== targetUhid })
       APPOINTMENTS = APPOINTMENTS.filter(function (a) { return String(a.uhid) !== targetUhid })
+      if (Array.isArray(VISITS)) VISITS = VISITS.filter(function (v) { return String(v.uhid) !== targetUhid })
 
       // ── 2. Persist ──
       savePatients(); saveLabOrders(); saveAppointments()
@@ -7923,7 +7863,9 @@
       var targetUhid = String(uhid)
       var p = null
       for (var i = 0; i < PATIENTS.length; i++) {
-        if (String(PATIENTS[i].uhid) === targetUhid) { p = PATIENTS[i]; break }
+        if (String(PATIENTS[i].uhid) === targetUhid || String(PATIENTS[i].id) === targetUhid || String(PATIENTS[i].visitId) === targetUhid) {
+          p = PATIENTS[i]; break
+        }
       }
       if (p) {
         p._inQueue = false
@@ -7931,11 +7873,16 @@
         p._visitDone = false
         p._removedFromOpdToday = true
       }
+      if (Array.isArray(VISITS)) {
+        VISITS = VISITS.filter(function (v) {
+          return String(v.uhid) !== targetUhid && String(v.id) !== targetUhid && String(v.visitId) !== targetUhid
+        })
+      }
       savePatients()
       if (typeof renderOPDQueue === 'function') renderOPDQueue()
       if (typeof updateOPDStats === 'function') updateOPDStats()
       if (typeof updateDashboardStats === 'function') updateDashboardStats()
-      _sbFireDelete('visits', 'uhid', targetUhid)
+      _sbFireDelete('visits', 'uhid', p ? String(p.uhid) : targetUhid)
       showToast('Removed from OPD queue')
     }
 
@@ -7944,7 +7891,10 @@
     window.forceDeleteLabOrder = function (id) {
       if (!confirm('Delete this lab order?')) return
       var targetId = String(id)
-      LAB_ORDERS = LAB_ORDERS.filter(function (o) { return String(o.id) !== targetId })
+      LAB_ORDERS = LAB_ORDERS.filter(function (o) {
+        var oid = String(o.id != null ? o.id : (o.orderId != null ? o.orderId : o.order_id))
+        return oid !== targetId
+      })
       saveLabOrders()
       if (typeof renderLabTable === 'function') renderLabTable()
       if (typeof updateLabStats === 'function') updateLabStats()
@@ -7958,7 +7908,10 @@
     window.forceDeleteAppointment = function (id) {
       if (!confirm('Delete this appointment?')) return
       var targetId = String(id)
-      APPOINTMENTS = APPOINTMENTS.filter(function (a) { return String(a.id) !== targetId })
+      APPOINTMENTS = APPOINTMENTS.filter(function (a) {
+        var aid = String(a.id != null ? a.id : a.appointmentId)
+        return aid !== targetId
+      })
       saveAppointments()
       if (typeof renderApptTable === 'function') renderApptTable()
       if (typeof updateApptStats === 'function') updateApptStats()
@@ -9445,2131 +9398,4 @@
         const nsBB = ['propranolol', 'timolol', 'nadolol', 'sotalol', 'pindolol']
         if (nsBB.some(b => dn.includes(b))) warns.push('⚠️ BB/Asthma')
         // NSAIDs (caution only, not blocked — user may still add)
-        const nsaids = ['ibuprofen', 'diclofenac', 'naproxen', 'indomethacin', 'aspirin', 'mefenamic', 'piroxicam', 'ketorolac']
-        if (nsaids.some(n => dn.includes(n))) warns.push('⚠️ NSAID/Asthma')
-      }
-      if (f.hasPud) {
-        const nsaids = ['ibuprofen', 'diclofenac', 'naproxen', 'indomethacin', 'aspirin', 'mefenamic', 'piroxicam', 'ketorolac', 'aceclofenac']
-        if (nsaids.some(n => dn.includes(n))) warns.push('⚠️ NSAID/PUD')
-        const steroids = ['prednisolone', 'dexamethasone', 'methylprednisolone', 'hydrocortisone', 'betamethasone']
-        if (steroids.some(s => dn.includes(s)) && !dn.includes('topical') && !dn.includes('inhaler') && !dn.includes('nasal') && !dn.includes('eye') && !dn.includes('cream') && !dn.includes('ointment')) warns.push('⚠️ Steroid/PUD')
-      }
-      if (f.hasCkd) {
-        const nephro = ['ibuprofen', 'diclofenac', 'naproxen', 'indomethacin', 'mefenamic', 'ketorolac', 'aceclofenac', 'gentamicin', 'amikacin', 'tobramycin', 'vancomycin', 'lithium', 'ciclosporin', 'tacrolimus', 'contrast', 'metformin']
-        if (nephro.some(n => dn.includes(n))) warns.push('⚠️ Nephrotoxic')
-      }
-      if (f.hasDm) {
-        const glucoRaise = ['prednisolone', 'dexamethasone', 'methylprednisolone', 'hydrocortisone', 'betamethasone']
-        if (glucoRaise.some(s => dn.includes(s)) && !dn.includes('topical') && !dn.includes('inhaler') && !dn.includes('nasal') && !dn.includes('eye') && !dn.includes('cream') && !dn.includes('ointment')) warns.push('⚠️ Hyperglycaemia risk')
-        if (dn.includes('syrup') && (dn.includes('sugar') || dn.includes('sucrose') || dn.includes('honey') || dn.includes('glucose'))) warns.push('⚠️ High-sugar syrup/DM')
-      }
-
-      return warns.map(w => `<span class="pmh-warn">${w}</span>`).join('')
-    }
-
-    function openEMR(name, ageSex, uhid, cc, visitId, age, gender, pregnancyStatus, allergy) {
-      // Update patient state
-      // Parse incoming allergy string into list (comma-separated)
-      const initAllergyList = allergy ? allergy.split(',').map(s => s.trim()).filter(Boolean) : []
-      currentPatient = {
-        name, ageSex, uhid, cc, visitId,
-        age: age != null ? age : (parseInt((ageSex || '').match(/(\d+)/)?.[1]) || 0),
-        gender: gender || ((ageSex || '').includes('/F') || (ageSex || '').includes('/ F') ? 'Female' : 'Male'),
-        pregnancyStatus: pregnancyStatus || 'None',
-        allergy: allergy || '',
-        allergyList: initAllergyList
-      }
-
-      // Reset follow-up state whenever openEMR is called fresh
-      isFollowUp = false
-      followUpSourceVisitId = null
-      const _fuBadge = document.getElementById('followup-visit-badge')
-      if (_fuBadge) _fuBadge.style.display = 'none'
-      const _labRow = document.getElementById('lab-review-row')
-      if (_labRow) _labRow.style.display = 'none'
-      const _labNote = document.getElementById('lab-review-note')
-      if (_labNote) _labNote.value = ''
-
-      document.getElementById('emr-patient-name').textContent = name
-      document.getElementById('emr-breadcrumb').textContent = name
-      const _today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
-      document.getElementById('emr-patient-meta').textContent = uhid + ' · ' + ageSex + ' · Visit ' + visitId + ' · ' + _today
-      document.getElementById('cc-input').value = cc
-      document.getElementById('dx-chips').innerHTML = ''
-      document.getElementById('dx-hint').style.display = 'block'
-      document.getElementById('rx-rows').innerHTML = '<div class="rx-header-brand"><span>Generic Name</span><span>Brand</span><span>Dose</span><span>Freq · Timing</span><span>Duration</span><span></span></div>'
-      document.getElementById('inv-list').innerHTML = '<div style="font-size:12px;color:var(--text-subtle);padding:12px 0">Select a chief complaint to see suggested lab tests.</div>'
-      document.getElementById('drug-list').innerHTML = '<div style="font-size:12px;color:var(--text-subtle);padding:12px 0">Select a chief complaint to see drug suggestions.</div>'
-      document.getElementById('advice-chips').innerHTML = ''
-      const fn = document.getElementById('followup-note'); fn.style.display = 'none'; fn.textContent = ''
-      document.getElementById('followup-days').value = ''
-      document.getElementById('followup-date').value = ''
-
-      // Reset allergy UI
-      resetAllergyUI(initAllergyList)
-
-      // Reset Past Medical History
-      resetPmh()
-
-      // Reset multi-complaint state
-      activeCases = []
-      activeVitalsAlerts = []
-      activeDirectDxList = []
-      _dxIndex = null  // rebuild dx index on next search
-      document.getElementById('cc-tags').innerHTML = ''
-      const ccHint = document.getElementById('cc-empty-hint'); if (ccHint) ccHint.style.display = 'block'
-      currentCDS = null
-        // Reset vitals inputs & alert banners
-        ;['v-bp', 'v-pulse', 'v-temp', 'v-spo2', 'v-wt', 'v-ht'].forEach(id => { const el = document.getElementById(id); if (el) el.value = '' })
-        ;['vitals-alert-htn-urg', 'vitals-alert-htn', 'vitals-alert-hypo', 'vitals-alert-fever', 'vitals-alert-tachy', 'vitals-alert-spo2'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = 'none' })
-      // Reset dx search
-      const dxSI = document.getElementById('dx-search-input'); if (dxSI) dxSI.value = ''
-      const dxDD = document.getElementById('dx-dropdown'); if (dxDD) dxDD.style.display = 'none'
-      // Reset ordered investigations
-      const invOrd = document.getElementById('inv-ordered'); if (invOrd) invOrd.innerHTML = ''
-      const invOrdEmpty = document.getElementById('inv-ordered-empty'); if (invOrdEmpty) invOrdEmpty.style.display = 'block'
-
-      // Mark patient In Progress in OPD queue & persist
-      const emrPt = PATIENTS.find(p => String(p.uhid) === String(uhid))
-      if (emrPt) {
-        emrPt._inQueue = true
-        emrPt._inProgress = true
-        emrPt._visitDone = false
-        emrPt._removedFromOpdToday = false
-        if (typeof savePatients === 'function') savePatients()
-        if (typeof renderOPDQueue === 'function') renderOPDQueue()
-      }
-
-      // Update banners and toggles
-      updateSafetyBanners()
-      // Seed the search dropdown with the opening complaint but clear the input after
-      // so the multi-CC tag field shows its placeholder ready for input
-      if (cc && cc.trim()) {
-        document.getElementById('cc-input').value = cc
-        searchCC(cc, true)
-        // Brief delay so dropdown renders, then clear input so placeholder is visible
-        setTimeout(function () { document.getElementById('cc-input').value = '' }, 100)
-      }
-      go('emr')
-    }
-
-    // ═══════════════════════════════════════════════════════════════════════
-    // CDS SEARCH
-    // ═══════════════════════════════════════════════════════════════════════
-    // ── Strip Banglish suffix from complaint string (e.g. "Fever / Jor" → "Fever") ──
-    function cleanComplaintLabel(str) {
-      return (str || '').replace(/\s*\/\s*[^/]+$/, '').trim()
-    }
-
-    // Duration quick-preset options
-    var CC_DUR_PRESETS = ['1 day', '2 days', '3 days', '5 days', '1 week', '10 days', '2 weeks', '1 month']
-
-    function searchCC(val, autoSelect) {
-      const q = val.trim().toLowerCase()
-      const dd = document.getElementById('cc-dropdown')
-      if (!q) { dd.style.display = 'none'; return }
-      const matches = CDS.filter(c =>
-        c.complaint.toLowerCase().includes(q) ||
-        c.aliases.toLowerCase().includes(q)
-      )
-      if (!matches.length) { dd.style.display = 'none'; return }
-      if (autoSelect) {
-        setTimeout(() => addCCById(matches[0].id), 120)
-        return
-      }
-      dd.innerHTML = matches.map(m => `
-    <div class="cds-item" onmousedown="addCCById(${m.id})">
-      <div class="cds-item-main">
-        ${cleanComplaintLabel(m.complaint)}
-        <span class="cds-item-dept ${m.deptClass}">${m.dept}</span>
-      </div>
-      <div class="cds-item-alias" style="color:var(--text-subtle);font-style:italic;font-size:11px">🔍 ${m.complaint}</div>
-    </div>`).join('')
-      dd.style.display = 'block'
-    }
-
-    // Add a custom typed complaint (no CDS match)
-    function addCustomCC(val) {
-      val = (val || '').trim()
-      if (!val) return
-      const label = cleanComplaintLabel(val)
-      if (!label) return
-      // Check not already added
-      if (activeCases.some(x => x.complaint.toLowerCase() === label.toLowerCase())) {
-        document.getElementById('cc-input').value = ''
-        document.getElementById('cc-dropdown').style.display = 'none'
-        return
-      }
-      const entry = { cdsId: null, complaint: label, duration: '', dxCodes: [], drugKeys: [] }
-      activeCases.push(entry)
-      renderCCTags()
-      document.getElementById('cc-input').value = ''
-      document.getElementById('cc-dropdown').style.display = 'none'
-    }
-
-    function addCCById(id) {
-      const c = CDS.find(x => x.id === id)
-      if (!c) return
-      document.getElementById('cc-dropdown').style.display = 'none'
-      document.getElementById('cc-input').value = ''
-      const label = cleanComplaintLabel(c.complaint)
-      // Don't add duplicates
-      if (activeCases.some(x => x.cdsId === id)) { return }
-      currentCDS = c
-      const entry = { cdsId: id, complaint: label, duration: '', dxCodes: [], drugKeys: [] }
-      activeCases.push(entry)
-
-      // ── Merge diagnoses: index-0 of each case = PRIMARY (multiple primaries allowed for multi-complaint) ──
-      document.getElementById('dx-hint').style.display = 'none'
-      const dxContainer = document.getElementById('dx-chips')
-      if (c.dx && c.dx.length) {
-        c.dx.forEach(function (d, i) {
-          // Skip if already present (by code)
-          if (dxContainer.querySelector('.dx-chip[data-code="' + d.code + '"]')) return
-          // First dx of a CDS case is always Primary (each complaint has its own confirmed dx)
-          const role = i === 0 ? 'primary' : 'alt'
-          const label2 = role === 'primary'
-            ? '<span style="font-size:10px;font-weight:700;letter-spacing:.3px;color:#15803d">PRIMARY</span>'
-            : '<span style="font-size:10px;color:#94a3b8;font-style:normal">Alt</span>'
-          const promote = role === 'alt'
-            ? '<span class="promote-btn" title="Promote to Primary" onclick="promoteDxToPrimary(this.closest(\'.dx-chip\'))">⬆ Promote</span>'
-            : ''
-          const chip = document.createElement('span')
-          chip.className = 'dx-chip'; chip.dataset.role = role; chip.dataset.code = d.code; chip.dataset.desc = d.desc; chip.dataset.cdsId = String(id)
-          chip.innerHTML = label2 + '&nbsp;<b>' + d.code + '</b>&nbsp;' + d.desc + promote + '<span class="remove" onclick="this.parentElement.remove()">✕</span>'
-          dxContainer.appendChild(chip)
-          entry.dxCodes.push(d.code)
-        })
-      }
-
-      // ── Merge Investigations (append new ones) ──
-      const invContainer = document.getElementById('inv-list')
-      const existingInvs = new Set(Array.from(invContainer.querySelectorAll('.inv-name')).map(el => el.textContent.trim().toLowerCase()))
-      const placeholder = invContainer.querySelector('div[style*="color:var(--text-subtle)"]')
-      if (placeholder) placeholder.remove()
-      if (c.inv && c.inv.length) {
-        c.inv.forEach(function (inv) {
-          if (existingInvs.has(inv.toLowerCase())) return
-          const div = document.createElement('div'); div.className = 'inv-item'
-          div.innerHTML = '<div><div class="inv-name">' + inv + '</div></div>'
-            + '<button class="btn btn-ghost btn-sm" onclick="addToOrder(\'' + inv.replace(/'/g, '') + '\')" >+ Order</button>'
-          invContainer.appendChild(div)
-        })
-      }
-
-      // ── Merge Drugs — aggregate across ALL active complaints ──
-      renderAllDrugSuggestions()
-
-      // ── Merge Advice ──
-      if (c.advice && c.advice.length) c.advice.forEach(function (a) { addAdviceItem(a) })
-      UNIVERSAL_ADVICE.forEach(function (a) { addAdviceItem(a) })
-
-      // ── Follow-up (use last case's suggestion) ──
-      if (c.followup) {
-        const fn = document.getElementById('followup-note')
-        fn.style.display = 'block'; fn.innerHTML = '<strong>Suggested:</strong> ' + c.followup
-        const m = c.followup.match(/(\d+)\s*day/i)
-        if (m) { document.getElementById('followup-days').value = m[1]; calcFollowupDate(m[1]) }
-      }
-
-      renderCCTags()
-    }
-
-    // Keep backward-compat alias used by patient-load path
-    function selectCC(idOrObj) {
-      activeCases = []
-      document.getElementById('cc-tags').innerHTML = ''
-      document.getElementById('dx-chips').innerHTML = ''
-      document.getElementById('inv-list').innerHTML = ''
-      if (typeof idOrObj === 'number') addCCById(idOrObj)
-      else if (idOrObj && idOrObj.id) addCCById(idOrObj.id)
-    }
-
-    function renderCCTags() {
-      const container = document.getElementById('cc-tags')
-      const hint = document.getElementById('cc-empty-hint')
-      if (!activeCases.length) {
-        container.innerHTML = ''
-        if (hint) hint.style.display = 'block'
-        return
-      }
-      if (hint) hint.style.display = 'none'
-      container.innerHTML = activeCases.map(function (entry, idx) {
-        const opts = CC_DUR_PRESETS.map(function (p) { return '<option value="' + p + '"' + (entry.duration === p ? ' selected' : '') + '>' + p + '</option>' }).join('')
-        return '<span class="cc-tag" data-idx="' + idx + '">'
-          + '<span class="cc-tag-label">' + entry.complaint + '</span>'
-          + '<select class="cc-tag-dur" title="Duration" onchange="updateCCDuration(' + idx + ',this.value)">'
-          + '<option value="" disabled' + (entry.duration ? '' : ' selected') + '>Duration…</option>'
-          + opts
-          + '<option value="__custom__">Custom…</option>'
-          + '</select>'
-          + '<span class="cc-tag-remove" onclick="removeCC(' + idx + ')" title="Remove complaint">✕</span>'
-          + '</span>'
-      }).join('')
-    }
-
-    function updateCCDuration(idx, val) {
-      if (val === '__custom__') {
-        const custom = prompt('Enter duration (e.g. 4 days, 3 weeks):', '')
-        if (custom && custom.trim()) activeCases[idx].duration = custom.trim()
-        renderCCTags()
-        return
-      }
-      activeCases[idx].duration = val
-    }
-
-    function removeCC(idx) {
-      const entry = activeCases[idx]
-      if (!entry) return
-      // Remove dx chips auto-added by this case
-      if (entry.cdsId && entry.dxCodes.length) {
-        entry.dxCodes.forEach(function (code) {
-          const chip = document.getElementById('dx-chips').querySelector('.dx-chip[data-code="' + code + '"][data-cds-id="' + entry.cdsId + '"]')
-          if (chip) chip.remove()
-        })
-      }
-      activeCases.splice(idx, 1)
-      // Update currentCDS to last remaining case
-      if (activeCases.length) {
-        const last = activeCases[activeCases.length - 1]
-        if (last.cdsId) currentCDS = CDS.find(x => x.id === last.cdsId) || null
-      } else {
-        currentCDS = null
-        // Show placeholder text in inv-list and drug-list
-        document.getElementById('inv-list').innerHTML = '<div style="font-size:12px;color:var(--text-subtle);padding:12px 0">Select a chief complaint to see suggested lab tests.</div>'
-      }
-      // Recalculate cumulative drug suggestions for remaining complaints
-      renderAllDrugSuggestions()
-      renderCCTags()
-    }
-
-    function hideCC() { document.getElementById('cc-dropdown').style.display = 'none' }
-    function addOrderedInv(name) {
-      name = (name || '').trim()
-      if (!name) return
-      const container = document.getElementById('inv-ordered')
-      const empty = document.getElementById('inv-ordered-empty')
-      if (!container) return
-      // De-duplicate
-      const key = name.toLowerCase()
-      const existing = container.querySelectorAll('.inv-ordered-chip')
-      for (let i = 0; i < existing.length; i++) {
-        if (existing[i].dataset.key === key) return
-      }
-      const chip = document.createElement('span')
-      chip.className = 'inv-ordered-chip'; chip.dataset.key = key
-      chip.innerHTML = name + '<span class="xbtn" onclick="this.parentElement.remove();updateInvOrderedEmpty()" title="Remove">✕</span>'
-      container.appendChild(chip)
-      if (empty) empty.style.display = 'none'
-    }
-    function updateInvOrderedEmpty() {
-      const container = document.getElementById('inv-ordered')
-      const empty = document.getElementById('inv-ordered-empty')
-      if (!container || !empty) return
-      empty.style.display = container.querySelectorAll('.inv-ordered-chip').length ? 'none' : 'block'
-    }
-    function addToOrder(name) { addOrderedInv(name) }
-
-    // Promote an Alt dx chip to Primary (swaps role, label, removes promote button)
-    function promoteDxToPrimary(chip) {
-      if (!chip) return
-      const container = document.getElementById('dx-chips')
-      if (!container) return
-      // Demote current Primary to Alt
-      const currentPrimary = container.querySelector('.dx-chip[data-role="primary"]')
-      if (currentPrimary && currentPrimary !== chip) {
-        currentPrimary.dataset.role = 'alt'
-        // Replace label
-        const lbl = currentPrimary.querySelector('span:first-child')
-        if (lbl) lbl.outerHTML = '<span style="font-size:10px;color:#94a3b8;font-style:normal">Alt</span>'
-        // Add promote button if missing
-        if (!currentPrimary.querySelector('.promote-btn')) {
-          const rm = currentPrimary.querySelector('.remove')
-          if (rm) {
-            const pb = document.createElement('span')
-            pb.className = 'promote-btn'
-            pb.title = 'Promote to Primary'
-            pb.textContent = '⬆ Promote'
-            pb.onclick = function () { promoteDxToPrimary(currentPrimary) }
-            currentPrimary.insertBefore(pb, rm)
-          }
-        }
-      }
-      // Promote this chip
-      chip.dataset.role = 'primary'
-      const lbl2 = chip.querySelector('span:first-child')
-      if (lbl2) lbl2.outerHTML = '<span style="font-size:10px;font-weight:700;letter-spacing:.3px;color:#15803d">PRIMARY</span>'
-      const pb2 = chip.querySelector('.promote-btn')
-      if (pb2) pb2.remove()
-      // Move to top of container
-      container.insertBefore(chip, container.firstChild)
-    }
-
-    function addDrug(generic, brand, dose, freqTiming, duration) {
-      const c = document.getElementById('rx-rows')
-      // Duplicate-generic guard: skip if this generic is already in the Rx table
-      const genericKey = (generic || '').trim().toLowerCase()
-      if (genericKey) {
-        const existingInputs = c.querySelectorAll('.rx-row-brand input:first-child')
-        for (let i = 0; i < existingInputs.length; i++) {
-          if (existingInputs[i].value.trim().toLowerCase() === genericKey) return
-        }
-      }
-      // Allergy warning: check if drug is contraindicated for patient
-      const allergyList = currentPatient ? (currentPatient.allergyList || []) : []
-      const isContraindicated = isDrugBlockedForAllergy(generic, allergyList)
-      if (isContraindicated) {
-        const matched = allergyList.find(a => {
-          const aLow = a.trim().toLowerCase()
-          if (generic.toLowerCase().includes(aLow)) return true
-          const cl = ALLERGY_CROSS_MAP[aLow]
-          return cl && cl.some(c2 => generic.toLowerCase().includes(c2))
-        })
-        const confirmed = confirm('⚠️ ALLERGY WARNING\n\n' + generic + ' may be contraindicated — patient has a recorded allergy to ' + (matched || 'this drug class') + '.\n\nAdd to prescription anyway?')
-        if (!confirmed) return
-      }
-      const row = document.createElement('div')
-      row.className = 'rx-row-brand'
-      // Auto-detect patient age for paediatric note
-      const patAge = currentPatient ? currentPatient.age : 99
-      const autoNote = generateMedNote(generic, dose, freqTiming, false) || ''
-      row.innerHTML = `
-    <input type="text" value="${generic}" placeholder="Generic name" oninput="refreshRxNote(this)" />
-    <input type="text" value="${brand}" placeholder="Brand name" />
-    <input type="text" value="${dose}" placeholder="Dose" oninput="refreshRxNote(this)" />
-    <input type="text" value="${freqTiming}" placeholder="1-0-1 · After meal" oninput="refreshRxNote(this)" />
-    <input type="text" value="${duration}" placeholder="5 days" />
-    <button class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()" title="Remove">✕</button>
-    <div class="rx-note-row">
-      <textarea class="rx-note-box" data-auto="true" placeholder="Medicine instruction note (auto-generated; editable)" oninput="this.dataset.auto='false'">${autoNote}</textarea>
-      <span class="rx-note-label" title="Auto-generated note">📋 Auto-note</span>
-    </div>`
-      c.appendChild(row)
-      // Also add drug-class-triggered advice to the Advice panel
-      setTimeout(function () { checkAndAddDrugAdvice(generic) }, 0)
-      // If advice panel is completely empty (no case selected yet), add universal pills too
-      setTimeout(function () {
-        const chips = document.getElementById('advice-chips')
-        if (chips && chips.querySelectorAll('.advice-chip').length <= 1) {
-          UNIVERSAL_ADVICE.forEach(function (a) { addAdviceItem(a) })
-        }
-      }, 10)
-    }
-
-    function addRxRow() {
-      const c = document.getElementById('rx-rows')
-      const row = document.createElement('div')
-      row.className = 'rx-row-brand'
-      row.innerHTML = `
-    <input type="text" placeholder="Generic name" oninput="refreshRxNote(this)" />
-    <input type="text" placeholder="Brand name" />
-    <input type="text" placeholder="Dose" oninput="refreshRxNote(this)" />
-    <input type="text" placeholder="1-0-1 · After meal" oninput="refreshRxNote(this)" />
-    <input type="text" placeholder="5 days" />
-    <button class="btn btn-ghost btn-sm" onclick="this.parentElement.remove()">✕</button>
-    <div class="rx-note-row">
-      <textarea class="rx-note-box" data-auto="true" placeholder="Medicine instruction note (auto-generated; editable)" oninput="this.dataset.auto='false'"></textarea>
-      <span class="rx-note-label" title="Auto-generated note">📋 Auto-note</span>
-    </div>`
-      c.appendChild(row)
-    }
-
-    // Called by oninput on generic/dose/freq fields — refreshes note unless doctor edited it
-    function refreshRxNote(inputEl) {
-      const row = inputEl.closest('.rx-row-brand')
-      if (!row) return
-      const noteEl = row.querySelector('.rx-note-box')
-      if (!noteEl || noteEl.dataset.auto === 'false') return  // doctor edited — preserve
-      const inputs = row.querySelectorAll('input')
-      const generic = inputs[0] ? inputs[0].value : ''
-      const dose = inputs[2] ? inputs[2].value : ''
-      const freq = inputs[3] ? inputs[3].value : ''
-      const note = generateMedNote(generic, dose, freq, false)
-      if (note) noteEl.value = note
-    }
-
-    // Core helper — adds one advice item (deduplicates by text)
-    function addAdviceItem(text) {
-      text = (text || '').trim()
-      if (!text) return
-      const container = document.getElementById('advice-chips')
-      if (!container) return
-      // De-duplicate: skip if same text already present (case-insensitive first 40 chars)
-      const key = text.toLowerCase().slice(0, 40)
-      const existing = container.querySelectorAll('.advice-chip')
-      for (let i = 0; i < existing.length; i++) {
-        if (existing[i].dataset.key === key) return
-      }
-      const chip = document.createElement('span')
-      chip.className = 'advice-chip'
-      chip.dataset.key = key
-      chip.innerHTML = text + `<span class="xbtn" onclick="this.parentElement.remove()" title="Remove">✕</span>`
-      container.appendChild(chip)
-    }
-
-    function addCustomAdvice() {
-      const inp = document.getElementById('advice-custom')
-      const val = inp.value.trim()
-      if (!val) return
-      addAdviceItem(val)
-      inp.value = ''
-      inp.focus()
-    }
-
-    // Universal advice pills always shown after a case or drug is selected
-    var UNIVERSAL_ADVICE = [
-      'Take medicines exactly as prescribed; do not alter dose or timing',
-      'Return immediately if symptoms worsen, red-flag signs appear, or you feel very unwell',
-      'Follow dietary and lifestyle advice given by your doctor'
-    ]
-
-    // Called from addDrug() — checks if drug is an antibiotic and appends course-advice
-    function checkAndAddDrugAdvice(genericName) {
-      var d = (genericName || '').toLowerCase()
-      if (/\b(amoxicillin|amoxyclav|augmentin|cefixime|cefpodoxime|ceftriaxone|cephalexin|cefalexin|azithromycin|clarithromycin|erythromycin|doxycycline|tetracycline|ciprofloxacin|levofloxacin|ofloxacin|metronidazole|flagyl|tinidazole|nitrofurantoin|co-?trimoxazole|trimethoprim|clindamycin|linezolid|meropenem|ampicillin|piperacillin|vancomycin|zifi|taxim|suprax)\b/.test(d)) {
-        addAdviceItem('Complete the FULL course of antibiotics — do not stop early even if you feel better')
-      }
-      if (/\b(prednisolone|prednisone|dexamethasone|methylprednisolone|deflazacort|omnacortil|wysolone)\b/.test(d)) {
-        addAdviceItem('Do not stop steroids suddenly — taper dose as directed by your doctor')
-      }
-      if (/\b(metformin|glimepiride|gliclazide|sitagliptin|empagliflozin|dapagliflozin|pioglitazone|glyciphage|glycomet|glynase|amaryl|janumet)\b/.test(d)) {
-        addAdviceItem('Monitor blood glucose regularly; report any episodes of dizziness, sweating, or weakness')
-      }
-      if (/\b(amlodipine|atenolol|metoprolol|bisoprolol|ramipril|enalapril|losartan|telmisartan|olmesartan|valsartan|hydrochlorothiazide|furosemide|amlo|met-xl|stamlo|cardace|telma)\b/.test(d)) {
-        addAdviceItem('Monitor blood pressure at home morning and evening; record in a diary')
-      }
-    }
-
-    function calcFollowupDate(days) {
-      const d = parseInt(days); if (!d || d < 0) return
-      const dt = new Date(); dt.setDate(dt.getDate() + d)
-      document.getElementById('followup-date').value = dt.toISOString().split('T')[0]
-    }
-
-    // ═══════════════════════════════════════════════════════════════════════
-    // PRESCRIPTION PREVIEW
-    // ═══════════════════════════════════════════════════════════════════════
-    function generatePrescription() {
-      loadSettings()
-      const s = clinicSettings
-      const cp = currentPatient
-      const patName = document.getElementById('emr-patient-name').textContent
-      // Build CC list from activeCases (multi-complaint); fall back to raw input if none added
-      const ccEntries = activeCases.length
-        ? activeCases.map(e => ({ label: e.complaint, duration: e.duration }))
-        : [{ label: (currentCDS ? cleanComplaintLabel(currentCDS.complaint) : document.getElementById('cc-input').value) || '—', duration: '' }]
-      const isPreg = (cp.pregnancyStatus === 'Pregnant' || cp.pregnancyStatus === 'Lactating') && cp.gender === 'Female'
-      const isPeds = cp.age > 0 && cp.age < 12
-      const isGeri = cp.age >= 65
-
-      // Collect Rx rows (including medicine notes)
-      const rxRows = []
-      document.querySelectorAll('#rx-rows .rx-row-brand').forEach(row => {
-        const inp = row.querySelectorAll('input')
-        const noteEl = row.querySelector('.rx-note-box')
-        if (inp[0] && inp[0].value.trim()) rxRows.push({
-          generic: inp[0].value.trim(), brand: inp[1] ? inp[1].value.trim() : '',
-          dose: inp[2] ? inp[2].value.trim() : '', freq: inp[3] ? inp[3].value.trim() : '',
-          dur: inp[4] ? inp[4].value.trim() : '',
-          note: noteEl && noteEl.value.trim() ? noteEl.value.trim() : ''
-        })
-      })
-
-      // Rx rows contain ONLY what the doctor explicitly added via "+ Rx" or "+ ADD MEDICINE MANUALLY".
-      // No silent auto-injection — the Suggested Drugs panel is the doctor's staging area.
-
-      // Diagnoses — only Primary chip(s); clean formatted display
-      const dxList = []
-      document.querySelectorAll('#dx-chips .dx-chip[data-role="primary"]').forEach(chip => {
-        const code = (chip.dataset.code || '').trim()
-        let desc = (chip.dataset.desc || '').trim()
-        // Clean up ICD-10 boilerplate suffixes: ", unspecified", ", nos", ", NOS", ", not otherwise specified"
-        desc = desc.replace(/,?\s*(unspecified|not otherwise specified|NOS|nos)\s*$/i, '').trim()
-        // Title-case the description (ICD-10 entries are often all-lowercase)
-        desc = desc.charAt(0).toUpperCase() + desc.slice(1)
-        if (desc || code) dxList.push({ desc, code })
-      })
-
-      // Investigations — only doctor-ordered (from #inv-ordered chips), never auto-suggested
-      const invList = []
-      document.querySelectorAll('#inv-ordered .inv-ordered-chip').forEach(chip => {
-        // text content without the ✕ xbtn
-        let txt = ''
-        chip.childNodes.forEach(function (n) {
-          if (n.nodeType === 3) txt += n.textContent
-          else if (n.nodeType === 1 && !n.classList.contains('xbtn')) txt += n.textContent
-        })
-        txt = txt.trim()
-        if (txt) invList.push(txt)
-      })
-
-      // Vitals
-      const vInputs = document.querySelectorAll('.vitals-grid .vital-field input')
-      const vitals = { bp: vInputs[0]?.value || '', pulse: vInputs[1]?.value || '', temp: vInputs[2]?.value || '', spo2: vInputs[3]?.value || '', wt: vInputs[4]?.value || '', ht: vInputs[5]?.value || '' }
-
-      // Advice chips — read text without the ✕ xbtn
-      const adviceList = []
-      document.querySelectorAll('#advice-chips .advice-chip').forEach(ch => {
-        // Build text from child nodes that are not .xbtn elements
-        let txt = ''
-        ch.childNodes.forEach(function (n) {
-          if (n.nodeType === 3) txt += n.textContent   // text node
-          else if (n.nodeType === 1 && !n.classList.contains('xbtn')) txt += n.textContent
-        })
-        txt = txt.trim()
-        if (txt) adviceList.push(txt)
-      })
-
-      // Follow-up
-      const fuDate = document.getElementById('followup-date').value
-      const fuNote = document.getElementById('followup-note').textContent.replace('Suggested:', '').trim()
-      const clinNotes = document.querySelector('#screen-emr textarea')?.value || ''
-      // Lab review note (shown in A4 only during follow-up)
-      const labReviewNoteEl = document.getElementById('lab-review-note')
-      const labReviewNoteVal = (labReviewNoteEl && isFollowUp && labReviewNoteEl.value.trim()) ? labReviewNoteEl.value.trim() : ''
-
-      const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })
-
-      // Pregnancy/Peds badge
-      const statusBadge = isPreg ? `<span style="background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;border-radius:12px;padding:2px 8px;font-size:11px;font-weight:600;margin-left:6px">${cp.pregnancyStatus === 'Pregnant' ? '🤰 Pregnant' : '🤱 Lactating'}</span>`
-        : isPeds ? `<span style="background:#fefce8;color:#78350f;border:1px solid #fcd34d;border-radius:12px;padding:2px 8px;font-size:11px;font-weight:600;margin-left:6px">👶 Peds</span>`
-          : isGeri ? `<span style="background:#eff6ff;color:#1e40af;border:1px solid #93c5fd;border-radius:12px;padding:2px 8px;font-size:11px;font-weight:600;margin-left:6px">🧓 Geriatric</span>` : ''
-
-      // Safety alert banner for prescription
-      const safetyBanner = isPreg ? `<div style="background:#fdf2f8;border-left:4px solid #e879f9;padding:7px 12px;margin:0 0 10px 0;font-size:12px;color:#9d174d;border-radius:4px">🌸 <strong>Pregnancy Safety Mode Active:</strong> Teratogenic/contraindicated drugs filtered out. Verify trimester safety before dispensing.</div>` :
-        isPeds ? `<div style="background:#fffbeb;border-left:4px solid #fbbf24;padding:7px 12px;margin:0 0 10px 0;font-size:12px;color:#92400e;border-radius:4px">⚠️ <strong>Pediatric Mode (Age &lt;12y):</strong> Auto-adjusted formulations. Verify exact dose by body weight (mg/kg).</div>` :
-          isGeri ? `<div style="background:#eff6ff;border-left:4px solid #60a5fa;padding:7px 12px;margin:0 0 10px 0;font-size:12px;color:#1e40af;border-radius:4px">ℹ️ <strong>Geriatric patient (≥65y):</strong> Consider reduced starting dose / check renal function.</div>` : '';
-
-      // Vitals HTML (only non-empty)
-      const vitalsHtml = [
-        vitals.bp ? `<div style="text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:2px">BP</div><div style="font-weight:700;font-size:13px">${vitals.bp}</div><div style="font-size:10px;color:#94a3b8">mmHg</div></div>` : '',
-        vitals.pulse ? `<div style="text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:2px">Pulse</div><div style="font-weight:700;font-size:13px">${vitals.pulse}</div><div style="font-size:10px;color:#94a3b8">bpm</div></div>` : '',
-        vitals.temp ? `<div style="text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:2px">Temp</div><div style="font-weight:700;font-size:13px">${vitals.temp}</div><div style="font-size:10px;color:#94a3b8">°F</div></div>` : '',
-        vitals.spo2 ? `<div style="text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:2px">SpO₂</div><div style="font-weight:700;font-size:13px">${vitals.spo2}%</div><div style="font-size:10px;color:#94a3b8">&nbsp;</div></div>` : '',
-        vitals.wt ? `<div style="text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:2px">Weight</div><div style="font-weight:700;font-size:13px">${vitals.wt}</div><div style="font-size:10px;color:#94a3b8">kg</div></div>` : '',
-      ].filter(Boolean)
-
-      const html = `<div style="border:2px solid #1e3a5f;border-radius:12px;overflow:hidden;max-width:720px;margin:0 auto;font-family:Arial,sans-serif;font-size:13px;color:#1e293b;position:relative;background:#ffffff">
-
-  <!-- NAVY HEADER BANNER -->
-  <div class="rx-header-block" style="display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:14px 20px;gap:10px">
-    <div>
-      <div class="doc-name" style="font-size:17px;font-weight:800;color:#fff;line-height:1.2">${s.name}</div>
-      <div class="sub-text" style="font-size:12px;color:#bfdbfe;margin-top:3px">${s.qual}</div>
-      ${s.reg ? `<div class="sub-text" style="font-size:11px;color:#93c5fd;margin-top:2px">Reg. No.: ${s.reg}</div>` : ''}
-      ${s.phone ? `<div class="sub-text" style="font-size:11px;color:#93c5fd;margin-top:2px">📞 ${s.phone}</div>` : ''}
-    </div>
-    <div style="text-align:right">
-      <div style="font-size:15px;font-weight:700;color:#fff">${s.addr.split(/[\n,]/)[0] || 'SwasthyaDesk'}</div>
-      <div style="font-size:11px;color:#bfdbfe;margin-top:3px">${s.addr.split(/[\n,]/).slice(1).join(', ') || ''}</div>
-    </div>
-  </div>
-
-  <!-- DATE SUB-BAR -->
-  <div class="rx-date-bar" style="display:flex;justify-content:space-between;align-items:center;padding:7px 20px;background:#2d5a8e">
-    <span style="color:#e0f2fe;font-size:12px">📅 Visit Date: <strong style="color:#fff">${today}</strong></span>
-    <span style="color:#e0f2fe;font-size:12px">UHID: <strong style="color:#fff">${cp.uhid}</strong></span>
-    <span style="color:#e0f2fe;font-size:12px">Visit: <strong style="color:#fff">${cp.visitId}</strong>${isFollowUp && followUpSourceVisitId ? ` <span style="background:#6ee7b7;color:#065f46;border-radius:4px;padding:1px 6px;font-size:10px;margin-left:6px;font-weight:700">🔄 FOLLOW-UP of ${followUpSourceVisitId}</span>` : ''}</span>
-  </div>
-
-  <!-- PATIENT INFO STRIP -->
-  <div style="background:#f1f5f9;border-bottom:1px solid #e2e8f0;padding:8px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-    <div>
-      <span style="font-size:10px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.5px">PATIENT</span>
-      <span style="font-weight:700;font-size:14px;color:#1e3a5f;margin-left:6px">${patName}</span>
-      ${statusBadge}
-    </div>
-    <div style="font-size:12px;color:#475569"><span style="font-weight:600">Age/Sex:</span> ${cp.ageSex}</div>
-    <div style="font-size:12px;color:${(cp.allergyList && cp.allergyList.length) ? '#b91c1c' : '#475569'}"><span style="font-weight:600">${(cp.allergyList && cp.allergyList.length) ? '⚠️ Allergies:' : 'Allergies:'}</span> ${(cp.allergyList && cp.allergyList.length) ? cp.allergyList.join(', ') : '<span style="color:#15803d;font-weight:600">NKDA</span>'}</div>
-  </div>
-
-  <!-- SAFETY BANNER (if applicable) -->
-  ${safetyBanner ? `<div style="padding:0 20px 0 20px;margin-top:10px">${safetyBanner}</div>` : ''}
-
-  <!-- TWO-COLUMN BODY -->
-  <div style="display:grid;grid-template-columns:25% 75%;min-height:420px;align-items:stretch">
-
-    <!-- LEFT SIDEBAR — 25% — Chief Complaints, Vitals, Investigations -->
-    <div style="border-right:2px solid #e2e8f0;padding:14px 12px;background:#fafafa;box-sizing:border-box">
-
-      <!-- Chief Complaints -->
-      <div style="margin-bottom:13px">
-        <div style="font-size:9.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;border-bottom:1.5px solid #e2e8f0;padding-bottom:3px">CHIEF COMPLAINTS</div>
-        <div style="font-size:11px;line-height:1.5">
-          ${ccEntries.map(e => `<div style="padding:1px 0;color:#1e293b">▪ ${e.label}${e.duration ? ` <span style="color:#64748b;font-size:10px">(${e.duration})</span>` : ''}</div>`).join('')}
-          ${clinNotes ? `<div style="font-size:10px;color:#64748b;margin-top:4px;font-style:italic">${clinNotes.substring(0, 100)}${clinNotes.length > 100 ? '…' : ''}</div>` : ''}
-        </div>
-      </div>
-
-      <!-- Reviewed Lab Results (follow-up mode) -->
-      ${labReviewNoteVal ? `<div style="margin-bottom:13px">
-        <div style="font-size:9.5px;font-weight:700;color:#0369a1;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;border-bottom:1.5px solid #bfdbfe;padding-bottom:3px">📊 LAB REPORTS</div>
-        <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:6px 8px;font-size:10px;color:#1e3a8a;white-space:pre-line;line-height:1.5">${labReviewNoteVal}</div>
-      </div>`: ''}
-
-      <!-- Vitals -->
-      ${vitalsHtml.length ? `<div style="margin-bottom:13px">
-        <div style="font-size:9.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;border-bottom:1.5px solid #e2e8f0;padding-bottom:3px">VITALS</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
-          ${vitalsHtml.map(v => `<div style="background:#fff;border:1px solid #e2e8f0;border-radius:5px;padding:4px 5px">${v}</div>`).join('')}
-        </div>
-      </div>`: ''}
-
-      <!-- Investigations -->
-      ${invList.length ? `<div>
-        <div style="font-size:9.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;border-bottom:1.5px solid #e2e8f0;padding-bottom:3px">INVESTIGATIONS</div>
-        ${invList.map(inv => `<div style="font-size:10.5px;padding:3px 0;border-bottom:1px solid #f1f5f9;color:#334155;display:flex;gap:4px;line-height:1.4"><span style="color:#0369a1;font-weight:700;flex-shrink:0">▸</span>${inv}</div>`).join('')}
-      </div>`: ''}
-
-      <!-- Past Medical History — only shown when active conditions recorded -->
-      ${(typeof activePmhList !== 'undefined' && activePmhList.filter(p => p !== 'Nil Significant').length) ? `<div style="margin-top:10px">
-        <div style="font-size:9.5px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;border-bottom:1.5px solid #c4b5fd;padding-bottom:3px">PAST HISTORY</div>
-        ${activePmhList.filter(p => p !== 'Nil Significant').map(h => `<div style="font-size:10.5px;padding:3px 0;border-bottom:1px solid #f5f3ff;color:#5b21b6;display:flex;gap:4px;line-height:1.4"><span style="color:#7c3aed;font-weight:700;flex-shrink:0">▪</span>${h}</div>`).join('')}
-      </div>` : ''}
-    </div>
-
-    <!-- RIGHT MAIN PANEL — 75% — Diagnosis, Rx, Instructions -->
-    <div style="padding:16px 22px;box-sizing:border-box;display:flex;flex-direction:column;position:relative;background:#ffffff;overflow:hidden">
-
-      <!-- BOLD CLASSIC MEDICAL CADUCEUS WATERMARK — strictly centered inside right 75% white Rx area -->
-      <div class="rx-caduceus-wm" style="position:absolute;inset:0;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" style="width:240px;height:auto;opacity:0.08;display:block">
-          <g fill="#0f172a">
-            <!-- Top finial sphere & collar -->
-            <circle cx="160" cy="24" r="14"/>
-            <rect x="148" y="42" width="24" height="7" rx="3.5"/>
-            <!-- Bold central tapered staff -->
-            <path d="M153 38 L167 38 L164 334 C164 342 156 342 156 334 Z"/>
-            <!-- Wide classic feathered spread wings (Left) -->
-            <path d="M154 60 C124 38 66 16 14 26 C8 27 8 35 16 40 C58 60 112 66 154 74 Z"/>
-            <path d="M154 72 C122 58 72 48 26 52 C19 53 19 60 27 64 C66 76 114 78 154 83 Z"/>
-            <path d="M154 82 C126 74 82 72 44 77 C38 78 39 85 47 88 C80 95 120 92 154 93 Z"/>
-            <path d="M154 92 C132 89 98 92 68 98 C62 99 64 106 72 107 C98 110 128 104 154 102 Z"/>
-            <!-- Wide classic feathered spread wings (Right) -->
-            <path d="M166 60 C196 38 254 16 306 26 C312 27 312 35 304 40 C262 60 208 66 166 74 Z"/>
-            <path d="M166 72 C198 58 248 48 294 52 C301 53 301 60 293 64 C254 76 206 78 166 83 Z"/>
-            <path d="M166 82 C194 74 238 72 276 77 C282 78 281 85 273 88 C240 95 200 92 166 93 Z"/>
-            <path d="M166 92 C188 89 222 92 252 98 C258 99 256 106 248 107 C222 110 192 104 166 102 Z"/>
-          </g>
-          <!-- Two thick intertwined serpents -->
-          <g fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M120 112 C94 128 100 162 160 176 C214 189 216 226 160 242 C110 256 112 288 160 306 C178 313 176 326 164 332"/>
-            <path d="M200 112 C226 128 220 162 160 176 C106 189 104 226 160 242 C210 256 208 288 160 306 C142 313 144 326 156 332"/>
-          </g>
-          <!-- Bold serpent heads facing inward -->
-          <g fill="#0f172a">
-            <path d="M126 104 C138 98 148 103 149 112 C150 120 137 124 122 120 C114 118 114 109 126 104 Z"/>
-            <path d="M194 104 C182 98 172 103 171 112 C170 120 183 124 198 120 C206 118 206 109 194 104 Z"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Diagnosis — Primary only, clean format, numbered -->
-      ${dxList.length ? `<div style="margin-bottom:14px;position:relative;z-index:1">
-        <div style="font-size:9.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;padding-bottom:3px;border-bottom:1.5px solid #e2e8f0">FINAL DIAGNOSIS</div>
-        ${dxList.map((d, i) => `<div style="font-size:13px;font-weight:700;color:#15803d;padding:2px 0;line-height:1.4">${dxList.length > 1 ? `${i + 1}. ` : ''}${d.desc}</div>`).join('')}
-      </div>`: ''}
-
-      <!-- Rx Symbol + Drugs -->
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;border-bottom:2.5px solid #1e3a5f;padding-bottom:7px;position:relative;z-index:1">
-        <div class="rx-symbol" style="font-size:40px;font-weight:900;color:#dc2626;line-height:1;font-family:Georgia,serif;letter-spacing:-1px">℞</div>
-      </div>
-
-      <div style="flex:1;position:relative;z-index:1">
-      ${rxRows.length ? rxRows.map((r, i) => `
-      <div style="display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9;align-items:start">
-        <div style="font-weight:700;color:#1e3a5f;font-size:14px;padding-top:1px">${i + 1}.</div>
-        <div>
-          <div style="font-size:14px;font-weight:700;color:#0f172a;line-height:1.3">${r.generic}${r.brand ? ` <em style="color:#64748b;font-size:12px;font-weight:400">(${r.brand})</em>` : ''}</div>
-          <div style="font-size:12px;color:#475569;margin-top:3px;letter-spacing:.1px">${[r.dose, r.freq, r.dur].filter(Boolean).join(' &nbsp;·&nbsp; ')}</div>
-          ${r.note ? `<div style="font-size:11px;color:#0369a1;background:#f0f9ff;border-left:3px solid #0ea5e9;border-radius:3px;padding:4px 9px;margin-top:5px;line-height:1.5">📋 ${r.note}</div>` : ''}
-        </div>
-      </div>`).join('')
-          : '<div style="color:#94a3b8;font-style:italic;padding:10px 0;font-size:13px">No medicines added yet.</div>'}
-      </div>
-
-      <!-- Advice / Instructions — anchored to bottom of right column -->
-      ${adviceList.length ? `<div style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e2e8f0;position:relative;z-index:1">
-        <div style="font-size:9.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px">PATIENT INSTRUCTIONS</div>
-        ${adviceList.map((a, i) => `<div style="font-size:12px;padding:2px 0;color:#334155;line-height:1.5">${i + 1}. ${a}</div>`).join('')}
-      </div>`: ''}
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="rx-footer" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 20px;border-top:2px solid #e2e8f0;background:#f8fafc">
-    <div>
-      <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Follow-Up &amp; Instructions</div>
-      ${fuDate ? `<div style="font-size:12px;margin-bottom:4px"><strong>Next Visit:</strong> ${fuDate}</div>` : ''}
-      ${fuNote ? `<div style="font-size:11px;color:#374151;font-style:italic">${fuNote}</div>` : ''}
-      <div style="font-size:10px;color:#94a3b8;margin-top:8px">Valid 30 days from date of issue.</div>
-    </div>
-    <div style="text-align:right">
-      <div style="display:inline-block;min-width:150px;text-align:center">
-        <div style="height:40px;border-bottom:1px solid #1e3a5f;margin-bottom:6px"></div>
-        <div style="font-weight:700;font-size:12px;color:#1e3a5f">${s.name}</div>
-        <div style="font-size:11px;color:#64748b">${s.qual}</div>
-        ${s.reg ? `<div style="font-size:10px;color:#94a3b8">Reg: ${s.reg}</div>` : ''}
-      </div>
-    </div>
-  </div>
-</div>`
-
-      document.getElementById('rx-preview-content').innerHTML = html
-      document.getElementById('rx-print-area').innerHTML = html
-
-      // ── Non-destructive save: add this consultation as a new visit snapshot ──
-      // This applies to both fresh visits and follow-up visits.
-      // The original visit snapshot is NEVER overwritten.
-      try {
-        const labReviewNote = document.getElementById('lab-review-note')
-        const labReviewText = (labReviewNote && labReviewNote.value.trim()) ? labReviewNote.value.trim() : ''
-        // Build labResults object from lab review note (key: value lines)
-        const labResultsObj = {}
-        if (labReviewText) {
-          labReviewText.split('\n').forEach(function (line) {
-            const colonIdx = line.indexOf(':')
-            if (colonIdx > 0) {
-              const k = line.slice(0, colonIdx).trim()
-              const v = line.slice(colonIdx + 1).trim()
-              if (k && v) labResultsObj[k] = v
-            }
-          })
-          if (!Object.keys(labResultsObj).length) labResultsObj['Lab Review'] = labReviewText
-        }
-        const shortToday = formatShortDate(new Date())
-        const visitSnapshot = {
-          visitId: cp.visitId,
-          date: shortToday,
-          cc: ccEntries.map(function (e) { return e.label }).join(' · '),
-          dr: s.name || DEFAULT_SETTINGS.name,
-          dxList: dxList,
-          rxRows: rxRows,
-          invOrdered: invList,
-          advice: adviceList,
-          labResults: labResultsObj
-        }
-        const patRecord = PATIENTS.find(function (x) { return x.uhid === cp.uhid })
-        if (patRecord) {
-          // Check if this visitId already exists (avoid duplicate on re-generate)
-          const exists = (patRecord.visits || []).some(function (v) { return v.visitId === cp.visitId })
-          if (!exists) {
-            if (!patRecord.visits) patRecord.visits = []
-            patRecord.visits.unshift(visitSnapshot) // prepend so latest is first
-            patRecord.lastVisit = shortToday
-          } else {
-            // Update existing snapshot in-place (re-generate within same session)
-            const idx = patRecord.visits.findIndex(function (v) { return v.visitId === cp.visitId })
-            if (idx >= 0) patRecord.visits[idx] = visitSnapshot
-          }
-          patRecord._visitDone = true
-          patRecord._inProgress = false
-          patRecord._inQueue = false
-          patRecord._removedFromOpdToday = false
-          if (typeof savePatients === 'function') savePatients()
-          if (typeof renderOPDQueue === 'function') renderOPDQueue()
-          if (typeof renderRegistry === 'function') renderRegistry()
-        }
-        // Supabase: attempt to push visit snapshot if key is set
-        if (SUPABASE_URL && SUPABASE_KEY) {
-          fetch(SUPABASE_URL + '/rest/v1/visits', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Prefer': 'return=minimal' },
-            body: JSON.stringify({
-              uhid: cp.uhid,
-              visit_id: cp.visitId,
-              visit_date: new Date().toISOString().slice(0, 10),
-              cc: visitSnapshot.cc,
-              doctor: visitSnapshot.dr,
-              dx_list: JSON.stringify(dxList),
-              rx_rows: JSON.stringify(rxRows),
-              inv_ordered: JSON.stringify(invList),
-              advice: JSON.stringify(adviceList),
-              lab_results: JSON.stringify(labResultsObj),
-              is_followup: isFollowUp,
-              source_visit_id: followUpSourceVisitId || null
-            })
-          }).catch(function () { }) // silent fail — demo mode
-        }
-      } catch (e) { /* silent — never block prescription generation */ }
-
-      document.getElementById('rx-modal').classList.add('open')
-    }
-
-    function printRx() {
-      document.getElementById('rx-print-area').style.display = 'block'
-      window.print()
-      setTimeout(() => document.getElementById('rx-print-area').style.display = 'none', 1000)
-    }
-
-    function showSaved(e) {
-      if (currentPatient && currentPatient.uhid) {
-        const patRecord = PATIENTS.find(x => String(x.uhid) === String(currentPatient.uhid))
-        if (patRecord) {
-          patRecord.lastVisit = formatShortDate(new Date())
-          patRecord._visitDone = true
-          patRecord._inProgress = false
-          patRecord._inQueue = false
-          patRecord._removedFromOpdToday = false
-          if (typeof savePatients === 'function') savePatients()
-          if (typeof renderOPDQueue === 'function') renderOPDQueue()
-          if (typeof renderRegistry === 'function') renderRegistry()
-        }
-      }
-      const btn = e.target
-      btn.textContent = '✓ Saved'
-      btn.style.background = 'var(--success)'
-      setTimeout(() => { btn.textContent = '💾 Save EMR'; btn.style.background = '' }, 2200)
-    }
-
-    // ═══════════════════════════════════════════════════════════════════════
-    // THEME TOGGLE — Light / Dark Mode
-    // ═══════════════════════════════════════════════════════════════════════
-    function applyTheme(dark) {
-      const root = document.documentElement
-      const btn = document.getElementById('theme-toggle-btn')
-      if (dark) {
-        root.setAttribute('data-theme', 'dark')
-        if (btn) btn.textContent = '☀️'
-        if (btn) btn.title = 'Switch to light mode'
-      } else {
-        root.removeAttribute('data-theme')
-        if (btn) btn.textContent = '🌙'
-        if (btn) btn.title = 'Switch to dark mode'
-      }
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
-      const next = !isDark
-      localStorage.setItem('medcore-theme', next ? 'dark' : 'light')
-      applyTheme(next)
-    }
-
-    function loadTheme() {
-      const saved = localStorage.getItem('medcore-theme')
-      applyTheme(saved === 'dark')
-    }
-
-    // ══════════════════════════════════════════════
-    // WARD / IPD BED MANAGEMENT
-    // ══════════════════════════════════════════════
-
-    const WARD_BEDS = [
-      // id, ward, label, status: 'available'|'occupied', patient, uhid, since, notes
-      { id: 'BED-GM-01', ward: 'general-male', label: 'GM-01', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GM-02', ward: 'general-male', label: 'GM-02', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GM-03', ward: 'general-male', label: 'GM-03', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GM-04', ward: 'general-male', label: 'GM-04', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GM-05', ward: 'general-male', label: 'GM-05', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GM-06', ward: 'general-male', label: 'GM-06', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GF-01', ward: 'general-female', label: 'GF-01', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GF-02', ward: 'general-female', label: 'GF-02', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GF-03', ward: 'general-female', label: 'GF-03', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-GF-04', ward: 'general-female', label: 'GF-04', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-EM-01', ward: 'emergency', label: 'EM-01', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-EM-02', ward: 'emergency', label: 'EM-02', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-EM-03', ward: 'emergency', label: 'EM-03', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-EM-04', ward: 'emergency', label: 'EM-04', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-OB-01', ward: 'observation', label: 'OB-01', status: 'available', patient: '', uhid: '', since: '', notes: '' },
-      { id: 'BED-OB-02', ward: 'observation', label: 'OB-02', status: 'available', patient: '', uhid: '', since: '', notes: '' }
-    ]
-
-    function renderWard() {
-      var wardMap = {
-        'general-male': 'ward-general-male',
-        'general-female': 'ward-general-female',
-        'emergency': 'ward-emergency',
-        'observation': 'ward-observation'
-      }
-      Object.keys(wardMap).forEach(function (wardKey) {
-        var el = document.getElementById(wardMap[wardKey])
-        if (!el) return
-        el.innerHTML = ''
-        WARD_BEDS.filter(function (b) { return b.ward === wardKey }).forEach(function (bed) {
-          var card = document.createElement('div')
-          card.className = 'ward-bed-card' + (bed.status === 'occupied' ? ' occupied' : '')
-          card.onclick = function () { openBedDetail(bed.id) }
-          card.innerHTML =
-            '<div class="ward-bed-label">🛏 ' + bed.label + '</div>' +
-            '<div class="ward-bed-status">' + (bed.status === 'occupied' ? '🔴 Occupied' : '🟢 Available') + '</div>' +
-            (bed.patient ? '<div class="ward-bed-patient">' + bed.patient + '</div><div class="ward-bed-since">Since ' + bed.since + '</div>' : '')
-          el.appendChild(card)
-        })
-      })
-      updateWardStats()
-    }
-
-    function updateWardStats() {
-      var occupied = WARD_BEDS.filter(function (b) { return b.status === 'occupied' }).length
-      var total = WARD_BEDS.length
-      var el1 = document.getElementById('ward-stat-total')
-      var el2 = document.getElementById('ward-stat-occupied')
-      var el3 = document.getElementById('ward-stat-available')
-      var elLos = document.getElementById('ward-stat-los')
-      if (el1) el1.textContent = total
-      if (el2) el2.textContent = occupied
-      if (el3) el3.textContent = total - occupied
-      if (elLos) {
-        var occupiedBeds = WARD_BEDS.filter(function (b) { return b.status === 'occupied' && b.since })
-        if (!occupiedBeds.length) { elLos.textContent = '—'; return }
-        var now = Date.now()
-        var totalDays = occupiedBeds.reduce(function (sum, b) {
-          var since = new Date(b.since)
-          var ms = isNaN(since) ? 0 : now - since.getTime()
-          return sum + ms / (1000 * 60 * 60 * 24)
-        }, 0)
-        var avg = totalDays / occupiedBeds.length
-        elLos.textContent = avg < 1 ? '< 1' : avg.toFixed(1)
-      }
-    }
-
-    function openBedDetail(bedId) {
-      var bed = WARD_BEDS.find(function (b) { return b.id === bedId })
-      if (!bed) return
-      if (bed.status === 'available') {
-        openAdmitPatient(bedId)
-      } else {
-        openBedPatientDetail(bed)
-      }
-    }
-
-    function openAdmitPatient(bedId) {
-      // If no specific bed, pick first available
-      var bed
-      if (!bedId) {
-        bed = WARD_BEDS.find(function (b) { return b.status === 'available' })
-        if (!bed) { showToast('No available beds at this time'); return }
-        bedId = bed.id
-      } else {
-        bed = WARD_BEDS.find(function (b) { return b.id === bedId })
-      }
-      if (!bed) return
-      var modal = document.getElementById('admit-bed-modal')
-      if (!modal) return
-      document.getElementById('admit-bed-id').value = bedId
-      document.getElementById('admit-bed-label').textContent = bed.label
-      document.getElementById('admit-patient-select').value = ''
-      document.getElementById('admit-new-name').style.display = 'none'
-      document.getElementById('admit-new-name').value = ''
-      document.getElementById('admit-notes').value = ''
-      document.getElementById('admit-modal-error').style.display = 'none'
-      modal.classList.add('open')
-    }
-
-    function submitAdmit() {
-      var bedId = document.getElementById('admit-bed-id').value
-      var bed = WARD_BEDS.find(function (b) { return b.id === bedId })
-      if (!bed) return
-      var selectVal = document.getElementById('admit-patient-select').value
-      var newName = (document.getElementById('admit-new-name').value || '').trim()
-      var notes = (document.getElementById('admit-notes').value || '').trim()
-      document.getElementById('admit-modal-error').style.display = 'none'
-
-      var patientName, uhid
-      if (selectVal === '__new__') {
-        if (!newName) { showAdmitError('Please enter patient name.'); return }
-        patientName = newName; uhid = ''
-      } else if (selectVal) {
-        var opt = document.querySelector('#admit-patient-select option[value="' + selectVal + '"]')
-        patientName = opt ? opt.textContent.split(' (')[0] : selectVal
-        uhid = selectVal
-      } else {
-        showAdmitError('Please select or enter a patient.'); return
-      }
-
-      var now = new Date()
-      var dateStr = now.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][now.getMonth()] + ', ' +
-        String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0')
-
-      bed.status = 'occupied'
-      bed.patient = patientName
-      bed.uhid = uhid
-      bed.since = dateStr
-      bed.notes = notes
-
-      document.getElementById('admit-bed-modal').classList.remove('open')
-      saveWardBeds()
-      renderWard()
-      showToast(patientName + ' admitted to ' + bed.label)
-
-      if (SUPABASE_KEY) {
-        fetch(SUPABASE_URL + '/rest/v1/ward_beds?id=eq.' + bedId, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Prefer': 'return=minimal' },
-          body: JSON.stringify({ status: 'occupied', patient_name: patientName, uhid: uhid, admitted_at: new Date().toISOString(), notes: notes })
-        }).catch(function () { })
-      }
-    }
-
-    function showAdmitError(msg) {
-      var el = document.getElementById('admit-modal-error')
-      el.textContent = msg; el.style.display = 'block'
-    }
-
-    function openBedPatientDetail(bed) {
-      var html = '<div style="padding:0 2px">'
-      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">'
-      html += '<div><span style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase">Bed</span><div style="font-size:15px;font-weight:700;color:var(--text);margin-top:3px">' + bed.label + '</div></div>'
-      html += '<div><span style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase">Admitted</span><div style="font-size:14px;font-weight:600;color:var(--text);margin-top:3px">' + bed.since + '</div></div>'
-      html += '</div>'
-      html += '<div style="margin-bottom:12px"><span style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase">Patient</span><div style="font-size:16px;font-weight:700;color:var(--accent);margin-top:3px">' + bed.patient + '</div></div>'
-      if (bed.notes) {
-        html += '<div style="margin-bottom:12px"><span style="font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase">Clinical Notes</span><div style="font-size:13px;color:var(--text);margin-top:4px;padding:8px 10px;background:var(--surface);border-radius:7px;border:1px solid var(--border)">' + bed.notes + '</div></div>'
-      }
-      html += '<div style="display:flex;gap:10px;margin-top:16px">'
-      if (bed.uhid) {
-        html += '<button class="btn btn-ghost" onclick="viewPatient(\'' + bed.uhid + '\');document.getElementById(\'bed-detail-modal\').classList.remove(\'open\')">📋 Patient Profile</button>'
-        html += '<button class="btn btn-primary" onclick="startConsultation(\'' + bed.uhid + '\');document.getElementById(\'bed-detail-modal\').classList.remove(\'open\')">▶ Open EMR</button>'
-      }
-      html += '<button class="btn btn-ghost" style="color:var(--danger);border-color:var(--danger);margin-left:auto" onclick="dischargePatient(\'' + bed.id + '\')">🏠 Discharge</button>'
-      html += '</div></div>'
-
-      var modal = document.getElementById('bed-detail-modal')
-      if (!modal) return
-      document.getElementById('bed-detail-title').textContent = '🛏 ' + bed.label + ' — ' + bed.patient
-      document.getElementById('bed-detail-body').innerHTML = html
-      modal.classList.add('open')
-    }
-
-    function dischargePatient(bedId) {
-      var bed = WARD_BEDS.find(function (b) { return b.id === bedId })
-      if (!bed) return
-      var name = bed.patient
-      bed.status = 'available'; bed.patient = ''; bed.uhid = ''; bed.since = ''; bed.notes = ''
-      document.getElementById('bed-detail-modal').classList.remove('open')
-      saveWardBeds()
-      renderWard()
-      showToast(name + ' discharged — ' + bedId + ' now available')
-    }
-
-    // ══════════════════════════════════════════════
-    // SETTINGS TAB (synced with modal + localStorage)
-    // ══════════════════════════════════════════════
-
-    function settingsTab(panel, btn) {
-      document.querySelectorAll('.settings-tab-btn').forEach(function (b) {
-        b.classList.remove('active')
-        b.style.color = 'var(--text-muted)'
-        b.style.borderBottomColor = 'transparent'
-      })
-      btn.classList.add('active')
-      btn.style.color = 'var(--accent)'
-      btn.style.borderBottomColor = 'var(--accent)'
-      document.getElementById('settings-panel-profile').style.display = panel === 'profile' ? '' : 'none'
-      document.getElementById('settings-panel-drug-master').style.display = panel === 'drug-master' ? '' : 'none'
-      if (panel === 'drug-master') renderDrugMaster('')
-    }
-
-    function syncSettingsTabFromModal() {
-      // Pull latest clinicSettings into the tab fields
-      var fields = [
-        ['st-name', 'name'], ['st-qual', 'qual'], ['st-spec', 'spec'],
-        ['st-addr', 'addr'], ['st-phone', 'phone'], ['st-reg', 'reg'],
-        ['st-timing', 'timing'], ['st-headernote', 'headernote']
-      ]
-      fields.forEach(function (pair) {
-        var el = document.getElementById(pair[0])
-        if (el && clinicSettings[pair[1]] !== undefined) el.value = clinicSettings[pair[1]]
-      })
-      updateSettingsRxPreview()
-    }
-
-    function settingsLiveUpdate() {
-      // Push tab fields → clinicSettings immediately for live preview
-      clinicSettings.name = document.getElementById('st-name').value || DEFAULT_SETTINGS.name
-      clinicSettings.qual = document.getElementById('st-qual').value || DEFAULT_SETTINGS.qual
-      clinicSettings.spec = document.getElementById('st-spec').value || DEFAULT_SETTINGS.spec
-      clinicSettings.addr = document.getElementById('st-addr').value || DEFAULT_SETTINGS.addr
-      clinicSettings.phone = document.getElementById('st-phone').value || ''
-      clinicSettings.reg = document.getElementById('st-reg').value || ''
-      clinicSettings.timing = document.getElementById('st-timing').value || ''
-      clinicSettings.headernote = document.getElementById('st-headernote').value || ''
-      updateSettingsRxPreview()
-    }
-
-    function saveSettingsTab() {
-      settingsLiveUpdate()
-      try { localStorage.setItem('medcore_settings', JSON.stringify(clinicSettings)) } catch (e) { }
-      // Sync to modal fields
-      document.getElementById('set-name').value = clinicSettings.name
-      document.getElementById('set-qual').value = clinicSettings.qual
-      document.getElementById('set-spec').value = clinicSettings.spec
-      document.getElementById('set-addr').value = clinicSettings.addr
-      document.getElementById('set-phone').value = clinicSettings.phone
-      document.getElementById('set-reg').value = clinicSettings.reg
-      // Update sidebar
-      loadSettings()
-      // Flash save message
-      var msg = document.getElementById('settings-save-msg')
-      if (msg) { msg.style.display = 'inline'; setTimeout(function () { msg.style.display = 'none' }, 2200) }
-      showToast('Settings saved — prescription header updated')
-    }
-
-    function resetSettingsTab() {
-      clinicSettings = Object.assign({}, DEFAULT_SETTINGS)
-      try { localStorage.removeItem('medcore_settings') } catch (e) { }
-      syncSettingsTabFromModal()
-      loadSettings()
-      showToast('Settings reset to defaults')
-    }
-
-    function updateSettingsRxPreview() {
-      var el = document.getElementById('settings-rx-preview')
-      if (!el) return
-      var name = clinicSettings.name || DEFAULT_SETTINGS.name
-      var qual = clinicSettings.qual || ''
-      var spec = clinicSettings.spec || ''
-      var reg = clinicSettings.reg || ''
-      var phone = clinicSettings.phone || ''
-      var addr = clinicSettings.addr || ''
-      var timing = clinicSettings.timing || ''
-      var headernote = clinicSettings.headernote || ''
-      el.innerHTML =
-        '<div style="font-size:17px;font-weight:700;color:#1D63DC;margin-bottom:2px">' + name + '</div>' +
-        (qual ? '<div style="font-size:12px;color:#374151">' + qual + '</div>' : '') +
-        (spec ? '<div style="font-size:12px;color:#374151">' + spec + '</div>' : '') +
-        (reg ? '<div style="font-size:12px;color:#6b7280">Reg. No.: ' + reg + '</div>' : '') +
-        (phone ? '<div style="font-size:12px;color:#6b7280">📞 ' + phone + '</div>' : '') +
-        '<div style="font-size:12px;color:#374151;margin-top:4px">' + addr.replace(/\n/g, '<br>') + '</div>' +
-        (timing ? '<div style="font-size:11px;color:#9ca3af;margin-top:3px">🕐 ' + timing + '</div>' : '') +
-        (headernote ? '<div style="font-size:11px;color:#9ca3af;font-style:italic;margin-top:4px;border-top:1px dashed #e5e7eb;padding-top:4px">' + headernote + '</div>' : '')
-    }
-
-    // Drug Master table rendering
-    function renderDrugMaster(query) {
-      var tbody = document.getElementById('dm-tbody')
-      if (!tbody) return
-      var q = (query || '').toLowerCase().trim()
-      var filtered = CDS ? CDS.filter(function (c) {
-        if (!q) return true
-        return (c.cc || '').toLowerCase().includes(q) ||
-          (c.diagnosis || '').toLowerCase().includes(q) ||
-          (c.icd10 || '').toLowerCase().includes(q) ||
-          ((c.drugs && c.drugs[0]) ? (c.drugs[0].d || '').toLowerCase().includes(q) || (c.drugs[0].brand || '').toLowerCase().includes(q) : false)
-      }) : []
-
-      var countEl = document.getElementById('dm-count')
-      if (countEl) countEl.textContent = filtered.length + ' of ' + (CDS ? CDS.length : 0) + ' cases'
-
-      tbody.innerHTML = filtered.slice(0, 100).map(function (c, i) {
-        var firstDrug = c.drugs && c.drugs[0] ? c.drugs[0] : null
-        var flags = []
-        if (c.pedSafe === false || c.peds_note) flags.push('<span style="color:#1e40af;font-size:10px;font-weight:700">👶PED</span>')
-        if (c.gerSafe === false || c.ger_note) flags.push('<span style="color:#78350f;font-size:10px;font-weight:700">👴GER</span>')
-        if (c.pregSafe === false || c.preg_note) flags.push('<span style="color:#9d174d;font-size:10px;font-weight:700">🤰PRG</span>')
-        return '<tr style="border-bottom:1px solid var(--border)">' +
-          '<td style="padding:7px 10px;color:var(--text-muted)">' + (i + 1) + '</td>' +
-          '<td style="padding:7px 10px;font-weight:600;color:var(--text)">' + (c.cc || '—') + '</td>' +
-          '<td style="padding:7px 10px;color:var(--text)">' + (c.diagnosis || '—') + (c.icd10 ? ' <span style="color:var(--text-muted);font-size:11px">(' + c.icd10 + ')</span>' : '') + '</td>' +
-          '<td style="padding:7px 10px;color:var(--text)">' + (firstDrug ? firstDrug.d + (firstDrug.brand ? ' <span style="color:var(--text-muted);font-size:11px">/ ' + firstDrug.brand + '</span>' : '') : '—') + '</td>' +
-          '<td style="padding:7px 10px">' + (flags.join(' ') || '<span style="color:var(--text-subtle);font-size:11px">—</span>') + '</td>' +
-          '</tr>'
-      }).join('')
-
-      if (filtered.length > 100) {
-        tbody.innerHTML += '<tr><td colspan="5" style="padding:10px;text-align:center;color:var(--text-muted);font-size:12px">Showing first 100 of ' + filtered.length + ' — refine search to see more</td></tr>'
-      }
-    }
-
-    function filterDrugMaster(val) {
-      renderDrugMaster(val)
-    }
-
-    // Ward/Settings screen hooks — called by go() which already has ward/settings branches
-
-    // ══════════════════════════════════════════════
-    // APPOINTMENTS
-    // ══════════════════════════════════════════════
-
-    // Appointments — starts empty; loaded from localStorage per user via loadAppointments()
-    const APPOINTMENTS = []
-    let apptCounter = 0
-
-    function openBookAppt(prefillTime) {
-      // reset form
-      document.getElementById('appt-patient-select').value = ''
-      document.getElementById('appt-new-patient-fields').style.display = 'none'
-      document.getElementById('appt-new-name').value = ''
-      document.getElementById('appt-new-age').value = ''
-      document.getElementById('appt-new-mobile').value = ''
-      document.getElementById('appt-visit-type').value = 'New'
-      document.getElementById('appt-doctor').value = document.querySelector('.sidebar .user-info .name') ? (document.querySelector('.sidebar .user-info .name').textContent || (clinicSettings && clinicSettings.name) || DEFAULT_SETTINGS.name) : (clinicSettings && clinicSettings.name) || DEFAULT_SETTINGS.name
-      document.getElementById('appt-modal-error').style.display = 'none'
-      // pre-fill time
-      const timeEl = document.getElementById('appt-time-slot')
-      if (prefillTime) {
-        for (var i = 0; i < timeEl.options.length; i++) {
-          if (timeEl.options[i].value === prefillTime) { timeEl.selectedIndex = i; break }
-        }
-      } else {
-        timeEl.value = '11:00'
-      }
-      document.getElementById('book-appt-modal').classList.add('open')
-    }
-
-    function apptPatientSelectChange() {
-      const val = document.getElementById('appt-patient-select').value
-      const fields = document.getElementById('appt-new-patient-fields')
-      fields.style.display = val === '__new__' ? 'flex' : 'none'
-      fields.style.flexDirection = 'column'
-      fields.style.gap = '10px'
-      // auto-set visit type for existing patients
-      if (val && val !== '__new__') {
-        const apt = APPOINTMENTS.find(function (a) { return a.uhid === val })
-        if (apt) document.getElementById('appt-visit-type').value = 'Follow-up'
-      }
-    }
-
-    function showApptError(msg) {
-      const el = document.getElementById('appt-modal-error')
-      el.textContent = msg
-      el.style.display = 'block'
-    }
-
-    function apptStatusClass(status) {
-      if (status === 'Completed') return 'badge-success'
-      if (status === 'In Progress') return 'badge-blue'
-      return 'badge-warning'
-    }
-
-    function submitAppt() {
-      document.getElementById('appt-modal-error').style.display = 'none'
-      const selectVal = document.getElementById('appt-patient-select').value
-      const timeVal = document.getElementById('appt-time-slot').value
-      const typeVal = document.getElementById('appt-visit-type').value
-      const doctor = (document.getElementById('appt-doctor').value || (clinicSettings && clinicSettings.name) || DEFAULT_SETTINGS.name).trim()
-
-      if (!selectVal) { showApptError('Please select a patient.'); return }
-
-      let patientName, patientAge, uhid
-
-      if (selectVal === '__new__') {
-        patientName = (document.getElementById('appt-new-name').value || '').trim()
-        patientAge = (document.getElementById('appt-new-age').value || '').trim()
-        if (!patientName) { showApptError('Please enter the patient name.'); return }
-        if (!patientAge) { showApptError('Please enter the patient age.'); return }
-        patientAge = patientAge + ' yrs'
-        uhid = null
-      } else {
-        uhid = selectVal
-        const opt = document.querySelector('#appt-patient-select option[value="' + uhid + '"]')
-        patientName = opt ? opt.textContent.split(' (')[0] : uhid
-        const existing = APPOINTMENTS.find(function (a) { return a.uhid === uhid })
-        patientAge = existing ? existing.age : '—'
-      }
-
-      apptCounter++
-      const newId = 'APT-' + (apptCounter < 10 ? '00' + apptCounter : (apptCounter < 100 ? '0' + apptCounter : '' + apptCounter))
-      const appt = { id: newId, uhid: uhid, patient: patientName, age: patientAge, type: typeVal, doctor: doctor, time: timeVal, status: 'Waiting' }
-      APPOINTMENTS.push(appt)
-      if (typeof saveAppointments === 'function') saveAppointments()
-
-      // Re-render table, empty-state, and KPI cards consistently
-      if (typeof renderApptTable === 'function') renderApptTable()
-      else updateApptStats()
-
-      // Async Supabase sync (non-blocking)
-      if (SUPABASE_KEY) {
-        fetch(SUPABASE_URL + '/rest/v1/appointments', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Prefer': 'return=minimal' },
-          body: JSON.stringify({ id: newId, patient_name: patientName, uhid: uhid, time_slot: timeVal, visit_type: typeVal, doctor: doctor, status: 'Waiting' })
-        }).catch(function () { })
-      }
-
-      document.getElementById('book-appt-modal').classList.remove('open')
-      showToast('Appointment booked for ' + patientName + ' at ' + timeVal)
-    }
-
-    function updateApptStats() {
-      const total = APPOINTMENTS.length
-      const waiting = APPOINTMENTS.filter(function (a) { return a.status === 'Waiting' }).length
-      const inProgress = APPOINTMENTS.filter(function (a) { return a.status === 'In Progress' }).length
-      const completed = APPOINTMENTS.filter(function (a) { return a.status === 'Completed' }).length
-      const els = document.querySelectorAll('[data-appt-stat]')
-      els.forEach(function (el) {
-        const stat = el.getAttribute('data-appt-stat')
-        if (stat === 'total') el.textContent = total
-        if (stat === 'waiting') el.textContent = waiting
-        if (stat === 'progress') el.textContent = inProgress
-        if (stat === 'completed') el.textContent = completed
-      })
-    }
-
-    function cycleApptStatus(id, badgeEl) {
-      const appt = APPOINTMENTS.find(function (a) { return a.id === id })
-      if (!appt) return
-      const cycle = { 'Waiting': 'In Progress', 'In Progress': 'Completed', 'Completed': 'Waiting' }
-      appt.status = cycle[appt.status] || 'Waiting'
-      if (typeof saveAppointments === 'function') saveAppointments()
-      if (typeof renderApptTable === 'function') renderApptTable()
-      else updateApptStats()
-
-      // Async Supabase sync
-      if (SUPABASE_KEY) {
-        fetch(SUPABASE_URL + '/rest/v1/appointments?id=eq.' + id, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY, 'Prefer': 'return=minimal' },
-          body: JSON.stringify({ status: appt.status })
-        }).catch(function () { })
-      }
-    }
-
-    function startConsultation(uhid) {
-      // Find the patient and jump to EMR with them loaded
-      const pt = PATIENTS.find(function (p) { return p.uhid === uhid })
-      if (!pt) { showToast('Patient not found'); return }
-      go('emr')
-      // Slight delay to let the screen render, then load the patient
-      setTimeout(function () {
-        if (typeof loadEMRPatient === 'function') {
-          loadEMRPatient(uhid)
-        } else {
-          // Fallback: search for patient in topbar search and trigger selection
-          const searchEl = document.getElementById('topbar-search')
-          if (searchEl) {
-            searchEl.value = pt.name
-            searchEl.dispatchEvent(new Event('input'))
-          }
-        }
-      }, 150)
-      showToast('Opening EMR for ' + pt.name)
-    }
-
-    function showToast(msg) {
-      let toast = document.getElementById('medcore-toast')
-      if (!toast) {
-        toast = document.createElement('div')
-        toast.id = 'medcore-toast'
-        toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1D63DC;color:#fff;padding:10px 22px;border-radius:10px;font-size:14px;font-weight:600;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.18);transition:opacity .3s;pointer-events:none'
-        document.body.appendChild(toast)
-      }
-      toast.textContent = msg
-      toast.style.opacity = '1'
-      clearTimeout(toast._timeout)
-      toast._timeout = setTimeout(function () { toast.style.opacity = '0' }, 2800)
-    }
-
-    // ══════════════════════════════════════════════
-    // SMART MEDICINE NOTE ENGINE
-    // ══════════════════════════════════════════════
-
-    // Drug class → instruction note lookup
-    function generateMedNote(drugName, dose, route, isManuallyEdited) {
-      if (isManuallyEdited) return null  // respect doctor's custom note
-
-      var d = (drugName || '').toLowerCase()
-      var r = (route || '').toLowerCase()
-      var doseStr = (dose || '').trim()
-
-      // Topical / external routes
-      if (/\b(topical|cream|ointment|lotion|gel|external)\b/.test(r) ||
-        /\b(cream|ointment|lotion|gel)\b/.test(d)) {
-        return 'For external use only. Apply a thin layer on clean, dry skin on the affected area ' + (doseStr ? doseStr + ' ' : '') + 'as directed. Avoid contact with eyes.'
-      }
-
-      // Eye / ear / nasal drops
-      if (/\b(eye|ophthalmic|ocular)\b/.test(r) || /\b(eye drop|eyedrop)\b/.test(d)) {
-        return 'Instil ' + (doseStr || 'prescribed drops') + ' into the affected eye(s). Wash hands before and after use. Do not touch the dropper tip to the eye.'
-      }
-      if (/\b(ear|otic)\b/.test(r) || /\b(ear drop)\b/.test(d)) {
-        return 'Instil ' + (doseStr || 'prescribed drops') + ' into the affected ear. Lie on your side for 2 minutes after instillation. Warm the drops to body temperature before use.'
-      }
-      if (/\b(nasal|intranasal)\b/.test(r) || /\b(nasal spray|nasal drop)\b/.test(d)) {
-        return 'Administer ' + (doseStr || 'prescribed dose') + ' into each nostril as directed. Blow nose gently before use. Keep head upright for 2 minutes after.'
-      }
-
-      // Syrups / drops (paediatric)
-      if (/\b(syrup|suspension|oral drop|pediatric|paediatric|infant)\b/.test(r) ||
-        /\b(syrup|susp|drops?)\b/.test(d)) {
-        return 'Shake the bottle well before each use. Measure the exact dose (' + (doseStr || 'as prescribed') + ') with the calibrated dropper or measuring cup provided. Give after food.'
-      }
-
-      // PPIs / antacids
-      if (/\b(pantoprazole|rabeprazole|omeprazole|esomeprazole|lansoprazole|dexlansoprazole|pantop|rantac|omez|pan-?d|nexpro|razo|aciloc)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' on an empty stomach, 30 minutes before breakfast. Swallow whole — do not crush or chew.'
-      }
-      if (/\b(antacid|sucralfate|aluminium hydroxide|magnesium hydroxide|digene|gelusil|mucaine)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after meals and at bedtime, or when symptoms occur. Chew tablets thoroughly before swallowing.'
-      }
-
-      // Antibiotics
-      if (/\b(amoxicillin|amoxyclav|augmentin|cefixime|cefpodoxime|ceftriaxone|cephalexin|cefalexin|azithromycin|clarithromycin|erythromycin|doxycycline|tetracycline|ciprofloxacin|levofloxacin|ofloxacin|metronidazole|flagyl|tinidazole|nitrofurantoin|co-?trimoxazole|trimethoprim|clindamycin|linezolid|meropenem|imipenem|ampicillin|piperacillin|vancomycin|zithromax|zifi|taxim|suprax)\b/.test(d)) {
-        return 'Complete the FULL prescribed course of ' + (doseStr || 'this antibiotic') + ' — do not stop early even if you feel better. Take at evenly spaced intervals after food. Do not share with others.'
-      }
-
-      // Antipyretics
-      if (/\b(paracetamol|acetaminophen|calpol|dolo|crocin|panadol|mefenamic acid|meftal)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after food with water. Do not exceed the prescribed dose. Do not take with other paracetamol-containing products. Repeat only if fever or pain persists after 4–6 hours.'
-      }
-
-      // NSAIDs / analgesics
-      if (/\b(ibuprofen|aceclofenac|diclofenac|naproxen|indomethacin|ketoprofen|piroxicam|etoricoxib|celecoxib|brufen|combiflam|zerodol|hifenac|voveran)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after meals with a full glass of water. Avoid on an empty stomach. Do not use for more than the prescribed duration. Avoid alcohol.'
-      }
-
-      // Antihistamines / allergy
-      if (/\b(cetirizine|levocetirizine|loratadine|desloratadine|fexofenadine|chlorpheniramine|hydroxyzine|bilastine|rupatadine|zyrtec|cetzine|atarax|allegra|lrcet)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' preferably at bedtime (HS). May cause mild drowsiness — avoid driving or operating heavy machinery. Avoid alcohol.'
-      }
-
-      // Anxiolytics / sedatives / hypnotics
-      if (/\b(clonazepam|alprazolam|diazepam|lorazepam|zolpidem|zopiclone|buspirone|melatonin|clobazam|nitrazepam|rivotril|alprax|lonazep|zapiz|restyl)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' at bedtime (HS) as directed. Do not drive or operate machinery after use. Do not stop suddenly without consulting your doctor. Avoid alcohol.'
-      }
-
-      // Antidiabetics (oral)
-      if (/\b(metformin|glipizide|glimepiride|gliclazide|sitagliptin|vildagliptin|empagliflozin|dapagliflozin|pioglitazone|acarbose|glyciphage|glycomet|glynase|amaryl|janumet|trajenta|jardiance)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' with or after meals. Monitor blood glucose regularly. Report any signs of hypoglycaemia (dizziness, sweating, weakness) to your doctor.'
-      }
-
-      // Antihypertensives
-      if (/\b(amlodipine|atenolol|metoprolol|bisoprolol|ramipril|enalapril|losartan|telmisartan|olmesartan|valsartan|hydrochlorothiazide|furosemide|spironolactone|amlo|met-xl|stamlo|cardace|telma|olmezest|amlosafe|ctd)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' at the same time each day. Do not stop suddenly. Monitor blood pressure regularly. Report dizziness or significant BP changes.'
-      }
-
-      // Vitamins / supplements
-      if (/\b(vitamin|multivitamin|calcium|iron|folic|ferrous|zinc|magnesium|b12|d3|omega|fish oil|calcitriol|cholecalciferol|shelcal|zincovit|dexorange|fefol|folvite|revital)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after food. Calcium: take with meals for better absorption. Iron: take 1 hour before or 2 hours after meals; avoid with tea, coffee or antacids.'
-      }
-
-      // Steroids / corticosteroids
-      if (/\b(prednisolone|prednisone|dexamethasone|methylprednisolone|hydrocortisone|betamethasone|deflazacort|omnacortil|wysolone|dexa)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after breakfast with food. Do not stop suddenly — taper as directed. Report any significant weight gain, mood changes, or vision problems.'
-      }
-
-      // Antifungals (oral)
-      if (/\b(fluconazole|itraconazole|terbinafine|ketoconazole|voriconazole|flucos|zocon|itracan|lamifen|canesten oral)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after food. Complete the full course. Report any nausea, abdominal pain, or yellowing of skin/eyes immediately.'
-      }
-
-      // Cough / cold / expectorants
-      if (/\b(salbutamol|albuterol|levosalbutamol|montelukast|theophylline|dextromethorphan|guaifenesin|bromhexine|ambroxol|erdosteine|carbocisteine|asthalin|levolin|budecort|foracort|seroflo|mucosolvan|alex|corex|benadryl|phensedyl|honitus|zedex)\b/.test(d)) {
-        return 'Take ' + (doseStr || 'as prescribed') + ' after food. Drink plenty of warm water/fluids to help loosen mucus. Avoid cold beverages. For inhalers: shake well before each use and rinse mouth after.'
-      }
-
-      // Default fallback for any oral drug
-      return 'Take ' + (doseStr || 'as prescribed') + ' after food with a full glass of water. Take at the same time each day for best results.'
-    }
-
-    // ══════════════════════════════════════════════
-    // CYAN FLOOR LAMP LOGIN SCENE (Task #39)
-    // ══════════════════════════════════════════════
-
-    ; (function () {
-      var _lampOn = false       // lamp starts OFF — secret switch experience
-      var _dragging = false
-      var _dragStartY = 0
-      var _cordNaturalH = 40   // px — natural cord height
-
-      // ── Toggle lamp state ─────────────────────────────────────────────
-      function applyLampState() {
-        var ls = document.getElementById('login-screen')
-        var mw = document.getElementById('main-wrapper')
-        if (!ls) return
-        if (_lampOn) {
-          ls.classList.remove('lamp-off')
-          if (mw) mw.classList.remove('lamp-off')
-        } else {
-          ls.classList.add('lamp-off')
-          if (mw) mw.classList.add('lamp-off')
-        }
-      }
-
-      window.toggleFloorLamp = function () {
-        _lampOn = !_lampOn
-        applyLampState()
-      }
-
-      // Called by doLogout() to force lamp back to OFF state
-      window.resetLampToOff = function () {
-        _lampOn = false
-        applyLampState()
-      }
-
-      // ── Pull-cord click & drag physics ───────────────────────────────
-      function initCord() {
-        var wrap = document.getElementById('fl-cord-wrap')
-        var cordLine = document.getElementById('fl-cord-line')
-        if (!wrap || !cordLine) return
-
-        var _pointerDown = false
-        var _didDrag = false
-
-        // ── Unified pointer start (mouse + touch + stylus) ──
-        function onDragStart(e) {
-          _pointerDown = true
-          _didDrag = false
-          _dragging = false
-          _dragStartY = e.touches ? e.touches[0].clientY : e.clientY
-          window.addEventListener('mousemove', onDragMove)
-          window.addEventListener('touchmove', onDragMove, { passive: false })
-          window.addEventListener('mouseup', onDragEnd)
-          window.addEventListener('touchend', onDragEnd)
-          e.preventDefault()
-          e.stopPropagation()
-        }
-
-        function onDragMove(e) {
-          if (!_pointerDown) return
-          var y = e.touches ? e.touches[0].clientY : e.clientY
-          var delta = Math.max(0, y - _dragStartY)
-          if (delta > 6) { _dragging = true; _didDrag = true }
-          var newH = Math.min(_cordNaturalH + delta, _cordNaturalH + 90)
-          cordLine.style.height = newH + 'px'
-          wrap.style.setProperty('--pull-dist', delta + 'px')
-          e.preventDefault()
-        }
-
-        function onDragEnd(e) {
-          window.removeEventListener('mousemove', onDragMove)
-          window.removeEventListener('touchmove', onDragMove)
-          window.removeEventListener('mouseup', onDragEnd)
-          window.removeEventListener('touchend', onDragEnd)
-          if (!_pointerDown) return
-          _pointerDown = false
-
-          var y = e.changedTouches ? e.changedTouches[0].clientY : e.clientY
-          var delta = Math.max(0, y - _dragStartY)
-          var wasDrag = _didDrag
-          _dragging = false; _didDrag = false
-
-          // Snap cord back
-          cordLine.style.height = _cordNaturalH + 'px'
-          wrap.classList.remove('snap')
-          void wrap.offsetWidth
-          wrap.classList.add('snap')
-          setTimeout(function () { wrap.classList.remove('snap'); wrap.style.removeProperty('--pull-dist') }, 500)
-
-          // Trigger lamp toggle
-          if (wasDrag && delta >= 20) {
-            _triggerCord(delta)        // drag release
-          } else if (!wasDrag) {
-            _triggerCord(60)           // pure click / tap
-          }
-        }
-
-        wrap.addEventListener('mousedown', onDragStart, { capture: true })
-        wrap.addEventListener('touchstart', onDragStart, { passive: false, capture: true })
-
-        // ── Also handle bare click as absolute fallback ──
-        wrap.addEventListener('click', function (e) {
-          // Only fires if mousedown→mouseup happened without drag and onDragEnd didn't already toggle
-          // _pointerDown will be false by now (onDragEnd clears it)
-          // We rely on onDragEnd for the actual toggle; this is a no-op safety net
-        })
-      }
-
-      function _triggerCord(pullDist) {
-        var wrap = document.getElementById('fl-cord-wrap')
-        var cordLine = document.getElementById('fl-cord-line')
-        if (wrap) {
-          wrap.style.setProperty('--pull-dist', Math.min(pullDist, 90) + 'px')
-          // Extend then snap
-          if (cordLine) cordLine.style.height = (_cordNaturalH + Math.min(pullDist, 60)) + 'px'
-          setTimeout(function () {
-            if (cordLine) cordLine.style.height = _cordNaturalH + 'px'
-            wrap.classList.remove('snap')
-            void wrap.offsetWidth
-            wrap.classList.add('snap')
-            setTimeout(function () { wrap.classList.remove('snap'); wrap.style.removeProperty('--pull-dist') }, 500)
-          }, 60)
-        }
-        window.toggleFloorLamp()
-      }
-
-      // ── Init on DOM ready ─────────────────────────────────────────────
-      function loginReady() {
-        applyLampState()   // lamp OFF on load — secret switch; pull cord to reveal login
-        initCord()
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', loginReady)
-      } else {
-        loginReady()
-      }
-    })()
-
-    // ══════════════════════════════════════════════
-    // NOTIFICATION BELL (Task #37)
-    // ══════════════════════════════════════════════
-
-    // In-memory notification state (re-built each session from live data)
-    let _notifications = []
-    let _notifPanelOpen = false
-
-    // High-risk CC keywords that trigger Safety Queue alerts
-    const HIGH_RISK_CC_PATTERNS = [
-      'chest pain', 'dyspnoea', 'dyspnea', 'breathlessness', 'angina', 'cardiac', 'cardialgia',
-      'syncope', 'altered consciousness', 'stroke', 'seizure', 'convulsion', 'anaphylaxis',
-      'severe headache', 'haemoptysis', 'hemoptysis', 'respiratory distress', 'sob'
-    ]
-
-    function _isHighRisk(cc) {
-      if (!cc) return false
-      const lc = cc.toLowerCase()
-      return HIGH_RISK_CC_PATTERNS.some(function (p) { return lc.includes(p) })
-    }
-
-    function buildNotifications() {
-      const notifs = []
-
-        // 1. Lab Reports Ready → "Review & Edit Rx"
-        ; (LAB_ORDERS || []).forEach(function (o) {
-          if (o.status === 'Completed') {
-            // Find the most recent visit for this patient to offer FU action
-            const pat = PATIENTS.find(function (p) { return p.uhid === o.uhid })
-            const latestVisit = pat && (pat.visits || []).length ? pat.visits[0] : null
-            notifs.push({
-              id: 'lab-' + o.id,
-              type: 'lab',
-              icon: '🧪',
-              msg: o.patient + ' — Lab results ready',
-              sub: (o.tests || []).join(', ') + ' · ' + o.id,
-              actionLabel: 'Review & Edit Rx',
-              action: latestVisit
-                ? function (lid, uhid, vid) { return function () { document.getElementById('notif-panel').classList.remove('open'); _notifPanelOpen = false; openFollowUp(uhid, vid) } }(o.id, o.uhid, latestVisit.visitId)
-                : null,
-              read: false
-            })
-          }
-        })
-
-      // 2. Safety Queue — Waiting OPD patients with high-risk CC or Peds/Geri age
-      const opdRows = document.querySelectorAll('.opd-table tbody tr.clickable, table tbody tr.clickable')
-        ; (PATIENTS || []).forEach(function (p) {
-          const isHighRisk = _isHighRisk(p.cc)
-          const isPeds = p.age !== undefined && p.age < 12
-          const isGeri = p.age !== undefined && p.age >= 65
-          if (!isHighRisk && !isPeds && !isGeri) return
-          // Only surface if patient has a Waiting appointment today
-          const waiting = (APPOINTMENTS || []).find(function (a) { return a.uhid === p.uhid && a.status === 'Waiting' })
-          if (!waiting) return
-          let label = ''
-          if (isHighRisk) label = '🚨 High-Priority · ' + p.cc
-          else if (isPeds) label = '👶 Pediatric (<12y) · ' + p.cc
-          else label = '🧓 Geriatric (≥65y) · ' + p.cc
-          notifs.push({
-            id: 'safety-' + p.uhid,
-            type: 'safety',
-            icon: isHighRisk ? '🚨' : (isPeds ? '👶' : '🧓'),
-            msg: p.name + ' — ' + (isHighRisk ? 'High-priority alert' : (isPeds ? 'Pediatric dosing mode' : 'Geriatric dosing mode')),
-            sub: label + ' · Slot ' + waiting.time,
-            actionLabel: 'Open EMR',
-            action: (function (pat, visitId) {
-              return function () {
-                document.getElementById('notif-panel').classList.remove('open'); _notifPanelOpen = false
-                openEMR(pat.name, pat.ageSex, pat.uhid, pat.cc, visitId, pat.age, pat.gender, pat.preg || 'None', pat.allergy || '')
-              }
-            })(p, p.visitId || 'V-NEW'),
-            read: false
-          })
-        })
-
-        // 3. Upcoming Appointments (Waiting or In Progress)
-        ; (APPOINTMENTS || []).forEach(function (a) {
-          if (a.status !== 'Waiting' && a.status !== 'In Progress') return
-          // Skip if already in Safety Queue above
-          const alreadySafety = notifs.find(function (n) { return n.id === 'safety-' + a.uhid })
-          if (alreadySafety) return
-          const pat = PATIENTS.find(function (p) { return p.uhid === a.uhid })
-          notifs.push({
-            id: 'appt-' + a.id,
-            type: 'appt',
-            icon: '📅',
-            msg: a.patient + ' — ' + a.type + ' at ' + a.time,
-            sub: a.status + (a.doctor ? ' · ' + a.doctor : ''),
-            actionLabel: a.status === 'In Progress' ? 'Open EMR' : 'View',
-            action: pat ? (function (pt) {
-              return function () {
-                document.getElementById('notif-panel').classList.remove('open'); _notifPanelOpen = false
-                openEMR(pt.name, pt.ageSex, pt.uhid, pt.cc, pt.visitId || 'V-NEW', pt.age, pt.gender, pt.preg || 'None', pt.allergy || '')
-              }
-            })(pat) : null,
-            read: false
-          })
-        })
-
-      _notifications = notifs
-      _renderNotifPanel()
-    }
-
-    function _renderNotifPanel() {
-      const list = document.getElementById('notif-list')
-      const badge = document.getElementById('notif-badge')
-      if (!list) return
-
-      const unread = _notifications.filter(function (n) { return !n.read }).length
-
-      // Badge
-      if (badge) {
-        if (unread > 0) {
-          badge.textContent = unread > 9 ? '9+' : unread
-          badge.style.display = 'flex'
-        } else {
-          badge.style.display = 'none'
-        }
-      }
-
-      // List
-      if (!_notifications.length) {
-        list.innerHTML = '<div class="notif-empty">✅ You\'re all caught up!</div>'
-        return
-      }
-
-      list.innerHTML = _notifications.map(function (n) {
-        const iconClass = n.type === 'lab' ? 'lab' : n.type === 'safety' ? 'safety' : 'appt'
-        const unreadCls = n.read ? '' : ' unread'
-        const actionHtml = n.actionLabel && n.action
-          ? '<span class="notif-action">' + n.actionLabel + ' →</span>'
-          : ''
-        return '<div class="notif-item' + unreadCls + '" id="notif-item-' + n.id + '" onclick="_clickNotif(\'' + n.id + '\')">' +
-          '<div class="notif-icon ' + iconClass + '">' + n.icon + '</div>' +
-          '<div class="notif-body">' +
-          '<div class="notif-msg">' + n.msg + '</div>' +
-          '<div class="notif-sub">' + n.sub + '</div>' +
-          actionHtml +
-          '</div>' +
-          '</div>'
-      }).join('')
-    }
-
-    function _clickNotif(id) {
-      const n = _notifications.find(function (x) { return x.id === id })
-      if (!n) return
-      n.read = true
-      _renderNotifPanel()
-      if (n.action) n.action()
-    }
-
-    function toggleNotifPanel() {
-      const panel = document.getElementById('notif-panel')
-      if (!panel) return
-      _notifPanelOpen = !_notifPanelOpen
-      if (_notifPanelOpen) {
-        // Re-build notifications fresh each time the panel opens
-        buildNotifications()
-        panel.classList.add('open')
-      } else {
-        panel.classList.remove('open')
-      }
-    }
-
-    function markAllRead() {
-      _notifications.forEach(function (n) { n.read = true })
-      _renderNotifPanel()
-    }
-
-    // Close panel when clicking outside
-    document.addEventListener('click', function (e) {
-      const wrap = document.getElementById('notif-btn') && document.getElementById('notif-btn').parentElement
-      if (!wrap) return
-      if (!wrap.contains(e.target)) {
-        const panel = document.getElementById('notif-panel')
-        if (panel) panel.classList.remove('open')
-        _notifPanelOpen = false
-      }
-    })
-
-    // ══════════════════════════════════════════════
-    // Init (must be last)
-    // ══════════════════════════════════════════════
-    loadTheme()
-    loadSettings()
-
-      // Patch enterApp after it's defined (Task #39: nothing extra to hide on login success)
-      ; (function () {
-        const _orig = window.enterApp
-        if (typeof _orig === 'function') {
-          window.enterApp = function (name) {
-            _orig(name)
-          }
-        }
-      })()
-
-    // Ensure doLogin and enterApp are always reachable from inline onclick attributes
-    window.doLogin = doLogin
-    window.enterApp = enterApp
-
-    // ══════════════════════════════════════════════
-    // ══════════════════════════════════════════════
-    // Auth & Data bootstrap
-    // ══════════════════════════════════════════════
-
-    // Current user id — namespaces all localStorage keys
-    var _currentUserId = null
-
-    window._enterDashboard = function (displayName, userId) {
-      // Set current user for namespaced storage
-      _currentUserId = userId || null
-
-      // Load persisted data for this user
-      if (typeof loadPatients === 'function') loadPatients()
-      if (typeof loadLabOrders === 'function') loadLabOrders()
-      if (typeof loadAppointments === 'function') loadAppointments()
-      if (typeof loadWardBeds === 'function') loadWardBeds()
-
-      // Load user-namespaced clinic settings if present
-      try {
-        var settKey = userId ? 'sd_' + userId + '_settings' : null
-        var stored = settKey ? localStorage.getItem(settKey) : null
-        if (stored) {
-          var s = JSON.parse(stored)
-          if (typeof window.clinicSettings !== 'undefined') Object.assign(window.clinicSettings, s)
-        }
-      } catch (e) { }
-
-      // Update sidebar profile
-      if (displayName) {
-        try {
-          var initials = displayName.split(' ').map(function (w) { return w[0] || '' }).join('').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 2)
-          var avatarEl = document.querySelector('.sidebar .avatar')
-          var nameEl = document.querySelector('.sidebar .user-info .name')
-          var roleEl = document.querySelector('.sidebar .user-info .role')
-          if (avatarEl) avatarEl.textContent = initials || 'SD'
-          if (nameEl) nameEl.textContent = displayName
-          if (roleEl) roleEl.textContent = (window.clinicSettings && window.clinicSettings.qual) || (window.DEFAULT_SETTINGS && window.DEFAULT_SETTINGS.qual) || 'Doctor of Pharmacy (Pharm.D)'
-        } catch (e2) { }
-      }
-
-      // Render all dynamic tables / stats & live dates
-      if (typeof updateLiveDates === 'function') updateLiveDates()
-      if (typeof renderOPDQueue === 'function') renderOPDQueue()
-      if (typeof renderRegistry === 'function') renderRegistry()
-      if (typeof renderLabTable === 'function') renderLabTable()
-      if (typeof renderApptTable === 'function') renderApptTable()
-      if (typeof refreshPatientDropdowns === 'function') refreshPatientDropdowns()
-      if (typeof updateDashboardStats === 'function') updateDashboardStats()
-      if (typeof updateApptStats === 'function') updateApptStats()
-
-      // Hide login screen — class only, so doLogout() restores cleanly
-      var ls = document.getElementById('login-screen')
-      var ap = document.getElementById('app')
-      if (ls) ls.classList.remove('active')
-      if (ap) ap.style.display = 'flex'
-    }
-
-    // ── Sign In ───────────────────────────────────────────────────────────────
-    window.handleDirectLogin = function (e) {
-      if (e && e.preventDefault) e.preventDefault()
-      var emailEl = document.getElementById('login-email')
-      var passEl = document.getElementById('login-pass')
-      var btnEl = document.getElementById('login-btn')
-      var errEl = document.getElementById('login-error')
-      var email = emailEl ? emailEl.value.trim() : ''
-      var pass = passEl ? passEl.value : ''
-      if (errEl) { errEl.textContent = ''; errEl.style.display = 'none' }
-      function _err(msg) { if (errEl) { errEl.textContent = msg; errEl.style.display = 'block' } setAuthBtnLoading('login-btn', false, 'Sign In') }
-
-      if (!email) { _err('Please enter your email.'); return }
-      if (!pass) { _err('Please enter your password.'); return }
-
-      setAuthBtnLoading('login-btn', true, 'Sign In')
-
-      // 1. Real Supabase auth if key is set
-      if (window.SUPABASE_KEY && window.SUPABASE_URL) {
-        fetch(window.SUPABASE_URL + '/auth/v1/token?grant_type=password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': window.SUPABASE_KEY },
-          body: JSON.stringify({ email: email, password: pass })
-        })
-          .then(function (r) { return r.json() })
-          .then(function (data) {
-            if (data.error || data.error_description || !data.user) {
-              _err(data.error_description || data.message || 'Login failed. Check your credentials.')
-              return
-            }
-            var uid = data.user.id
-            var name = (data.user.user_metadata && data.user.user_metadata.full_name) || email.split('@')[0]
-            // Persist session token for auto-refresh (optional)
-            try { localStorage.setItem('sd_session_' + uid, JSON.stringify({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000 })) } catch (ex) { }
-            setAuthBtnLoading('login-btn', false, 'Sign In')
-            window._enterDashboard(name, uid)
-          })
-          .catch(function (err) {
-            _err('Network error — please check your connection.')
-          })
-        return
-      }
-
-      // 2. Local-account fallback (no Supabase key — offline / self-hosted)
-      try {
-        var accs = JSON.parse(localStorage.getItem('sd_accounts') || '[]')
-        for (var i = 0; i < accs.length; i++) {
-          var acc = accs[i]
-          if (acc.email && acc.email.toLowerCase() === email.toLowerCase() && acc.pass === pass) {
-            setAuthBtnLoading('login-btn', false, 'Sign In')
-            window._enterDashboard(acc.name || email.split('@')[0], acc.id || acc.email)
-            return
-          }
-        }
-      } catch (ex) { }
-
-      _err('No Supabase key set. Add your Publishable Key in Settings → Supabase, or create a local account.')
-    }
-
-    // ── Sign Up ───────────────────────────────────────────────────────────────
-    // doSignup is defined at the top of the script (uses su-name/su-email/su-pass IDs)
-
-    // ── Forgot Password ───────────────────────────────────────────────────────
-    window.doForgotPassword = function () {
-      var email = (document.getElementById('login-email') ? document.getElementById('login-email').value.trim() : '') || prompt('Enter your registered email address:')
-      if (!email) return
-      if (window.SUPABASE_KEY && window.SUPABASE_URL) {
-        fetch(window.SUPABASE_URL + '/auth/v1/recover', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'apikey': window.SUPABASE_KEY },
-          body: JSON.stringify({ email: email })
-        }).then(function () {
-          var errEl = document.getElementById('login-error')
-          if (errEl) { errEl.style.color = '#15803d'; errEl.textContent = '✅ Password reset email sent to ' + email; errEl.style.display = 'block' }
-        }).catch(function () { })
-        return
-      }
-      var errEl = document.getElementById('login-error')
-      if (errEl) { errEl.style.color = 'var(--warning)'; errEl.textContent = 'Password reset requires Supabase. Add your key in Settings.'; errEl.style.display = 'block' }
-    }
-
-    // handleSkipLogin removed — demo mode disabled in production build
-
-    // ── Mobile sidebar drawer ─────────────────────────────────────────────
-    function openMobileSidebar() {
-      var sb = document.getElementById('sidebar')
-      var ov = document.getElementById('mobile-sidebar-overlay')
-      if (sb) sb.classList.add('open')
-      if (ov) ov.classList.add('active')
-      document.body.style.overflow = 'hidden'
-    }
-    function closeMobileSidebar() {
-      var sb = document.getElementById('sidebar')
-      var ov = document.getElementById('mobile-sidebar-overlay')
-      if (sb) sb.classList.remove('open')
-      if (ov) ov.classList.remove('active')
-      document.body.style.overflow = ''
-    }
-    // Close drawer when a nav item is tapped on mobile
-    ; (function () {
-      document.addEventListener('DOMContentLoaded', function () {
-        if (typeof updateLiveDates === 'function') updateLiveDates()
-        document.querySelectorAll('.nav-item').forEach(function (el) {
-          el.addEventListener('click', function () {
-            if (window.innerWidth <= 768) closeMobileSidebar()
-          })
-        })
-      })
-    })()
-  </script>
-  <!-- ══════════════════════════════════════════════════════════════════
-     BULLETPROOF CAPTURE-PHASE HANDLER — View & Delete (all tables)
-     Runs before any bubbling handler; never blocked by inner onclick.
-     ══════════════════════════════════════════════════════════════════ -->
-  <script>
-    document.addEventListener('click', function (e) {
-      // ── Walk up to the actual button ──────────────────────────────────
-      var btn = e.target
-      while (btn && btn.tagName !== 'BUTTON' && btn.tagName !== 'TD' && btn.tagName !== 'TABLE') {
-        btn = btn.parentElement
-      }
-      if (!btn || btn.tagName !== 'BUTTON') return
-
-      var txt = (btn.textContent || btn.innerText || '').trim()
-
-      // ── Resolve the nearest <tr> ──────────────────────────────────────
-      var row = btn.closest('tr')
-      if (!row) return
-
-      // ── DELETE ────────────────────────────────────────────────────────
-      if (txt === 'Delete') {
-        e.stopPropagation()
-        e.preventDefault()
-
-        // Read identifier from onclick attr as fallback
-        var onclickAttr = btn.getAttribute('onclick') || ''
-        var identifierMatch = onclickAttr.match(/forceDelete\w*\(['"]?([^'")\s]+)['"]?\)/)
-        var identifier = identifierMatch ? identifierMatch[1] : null
-
-        // Which table are we in?
-        var tbody = btn.closest('tbody')
-        var tbodyId = tbody ? tbody.id : ''
-
-        if (tbodyId === 'registry-tbody' || tbodyId === '') {
-          // Patient delete — try to find by identifier extracted, then fall back to data-pid or UHID cell
-          if (!identifier) {
-            identifier = row.getAttribute('data-pid') || null
-          }
-          if (!identifier) {
-            var uhidCell = row.querySelector('.uhid') || row.querySelector('td:nth-child(2)')
-            identifier = uhidCell ? uhidCell.textContent.trim() : null
-          }
-          if (!identifier) return
-          if (typeof window.forceDeletePatient === 'function') {
-            window.forceDeletePatient(identifier)
-          }
-          return
-        }
-
-        if (tbodyId === 'lab-tbody') {
-          if (!identifier) {
-            var idMatch = onclickAttr.match(/['"]?([^'")\s]+)['"]?\)$/)
-            identifier = idMatch ? idMatch[1] : null
-          }
-          if (!identifier) return
-          if (typeof window.forceDeleteLabOrder === 'function') {
-            window.forceDeleteLabOrder(identifier)
-          }
-          return
-        }
-
-        if (tbodyId === 'appt-tbody') {
-          if (!identifier) {
-            var idMatch2 = onclickAttr.match(/['"]?([^'")\s]+)['"]?\)$/)
-            identifier = idMatch2 ? idMatch2[1] : null
-          }
-          if (!identifier) return
-          if (typeof window.forceDeleteAppointment === 'function') {
-            window.forceDeleteAppointment(identifier)
-          }
-          return
-        }
-
-        // OPD queue / generic row delete — remove from queue by UHID
-        var uhidEl = row.querySelector('.uhid')
-        if (uhidEl) {
-          var uhid = uhidEl.textContent.trim()
-          if (typeof window.forceDeleteVisit === 'function') {
-            window.forceDeleteVisit(uhid)
-          }
-        }
-        return
-      }
-
-      // ── VIEW (Patient Details) ────────────────────────────────────────
-      if (txt === 'View') {
-        e.stopPropagation()
-        e.preventDefault()
-
-        var onclickAttr2 = btn.getAttribute('onclick') || ''
-        var idMatch3 = onclickAttr2.match(/viewPatient\(['"]?([^'")\s]+)['"]?\)/)
-        var pid = idMatch3 ? idMatch3[1] : null
-
-        if (!pid) {
-          pid = row.getAttribute('data-pid') || null
-        }
-        if (!pid) {
-          // fall back: read UHID cell of this row
-          var firstTd = row.querySelector('.uhid') || row.querySelector('td:nth-child(2)')
-          pid = firstTd ? firstTd.textContent.trim() : null
-        }
-
-        if (pid && typeof window.viewPatient === 'function') {
-          window.viewPatient(pid)
-        }
-        return
-      }
-    }, true) // ← capture phase
-  </script>
-</body>
-
-</html>
+...[truncated for diff preview]
