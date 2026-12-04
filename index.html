@@ -4119,34 +4119,82 @@ function renderApptTable() {
 }
 
 /* ── Delete helpers ─────────────────────────────────────── */
-function deletePatient(uhid) {
-  if (!confirm('Delete this patient and all linked lab/appointment records? This cannot be undone.')) return
-  PATIENTS = PATIENTS.filter(p => p.uhid !== uhid)
-  LAB_ORDERS = LAB_ORDERS.filter(o => o.uhid !== uhid)
-  APPOINTMENTS = APPOINTMENTS.filter(a => a.uhid !== uhid)
+/* ── Supabase REST delete helper ────────────────────────── */
+async function _sbDelete(table, column, value) {
+  if (!SUPABASE_KEY) return
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/${table}?${column}=eq.${encodeURIComponent(value)}`,
+      { method:'DELETE',
+        headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Prefer':'return=minimal' }
+      }
+    )
+    if (!res.ok) {
+      const txt = await res.text().catch(()=>'')
+      console.error(`Supabase DELETE ${table} [${column}=${value}] failed ${res.status}:`, txt)
+    }
+  } catch(e) {
+    console.error(`Supabase DELETE ${table} [${column}=${value}] error:`, e.message)
+  }
+}
+
+async function deletePatient(identifier) {
+  if (!confirm('Delete this patient and all linked visits, lab orders and appointments? This cannot be undone.')) return
+  // Find patient — match by uhid (string-safe)
+  const patient = PATIENTS.find(p =>
+    String(p.id) === String(identifier) || String(p.uhid) === String(identifier)
+  )
+  const targetUhid = patient ? String(patient.uhid) : String(identifier)
+  const targetId   = patient && patient.id ? String(patient.id) : null
+
+  // 1. Remove from in-memory arrays immediately (UI feels instant)
+  PATIENTS      = PATIENTS.filter(p => String(p.uhid) !== targetUhid)
+  LAB_ORDERS    = LAB_ORDERS.filter(o => String(o.uhid) !== targetUhid)
+  APPOINTMENTS  = APPOINTMENTS.filter(a => String(a.uhid) !== targetUhid)
+
+  // 2. Persist to localStorage
   savePatients(); saveLabOrders(); saveAppointments()
+
+  // 3. Re-render all tables and update KPI counters
   renderRegistry(); renderOPDQueue(); renderLabTable(); renderApptTable()
   updateDashboardStats(); updateOPDStats()
+
+  // 4. Fire Supabase deletes asynchronously (errors go to console only)
+  if (SUPABASE_KEY) {
+    // Delete by UUID if available, then also by uhid as belt-and-suspenders
+    if (targetId) await _sbDelete('patients', 'id', targetId)
+    else          await _sbDelete('patients', 'uhid', targetUhid)
+    // Linked rows — always keyed by uhid in this schema
+    await _sbDelete('visits',       'uhid', targetUhid)
+    await _sbDelete('lab_orders',   'uhid', targetUhid)
+    await _sbDelete('appointments', 'uhid', targetUhid)
+  }
 }
 
 function deleteQueueEntry(uhid) {
   if (!confirm('Remove this patient from the OPD queue?')) return
-  const p = PATIENTS.find(x => x.uhid === uhid)
+  const p = PATIENTS.find(x => String(x.uhid) === String(uhid))
   if (p) { p._inQueue = false; p._inProgress = false }
   savePatients()
   renderOPDQueue(); updateOPDStats()
 }
 
-function deleteLabOrder(id) {
+async function deleteLabOrder(id) {
   if (!confirm('Delete this lab order?')) return
-  LAB_ORDERS = LAB_ORDERS.filter(o => o.id !== id)
+  const targetId = String(id)
+  LAB_ORDERS = LAB_ORDERS.filter(o => String(o.id) !== targetId)
   saveLabOrders(); renderLabTable()
+  // Supabase: lab_orders table uses order_id column
+  await _sbDelete('lab_orders', 'order_id', targetId)
 }
 
-function deleteApptEntry(id) {
+async function deleteApptEntry(id) {
   if (!confirm('Delete this appointment?')) return
-  APPOINTMENTS = APPOINTMENTS.filter(a => a.id !== id)
+  const targetId = String(id)
+  APPOINTMENTS = APPOINTMENTS.filter(a => String(a.id) !== targetId)
   saveAppointments(); renderApptTable()
+  // Supabase: appointments table uses id column
+  await _sbDelete('appointments', 'id', targetId)
 }
 
 /* ── Ward localStorage persistence ─────────────────────── */
