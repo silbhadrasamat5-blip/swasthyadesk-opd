@@ -8018,13 +8018,19 @@
     //   {name:'Rabindra Mondal', uhid:'MH-2024-00142', ...}
     // ]
 
+    function _livePastDate(daysAgo) {
+      const d = new Date()
+      d.setDate(d.getDate() - (daysAgo || 0))
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+    }
+
     // Legacy placeholder kept for forward-compat
     const _PATIENTS_PLACEHOLDER = [
       {
-        name: 'Rabindra Mondal', uhid: 'MH-2024-00142', phone: '9876543210', ageSex: '52 yrs / M', cc: 'Fever with Cough / Acute URTI', visitId: 'V001', age: 52, gender: 'Male', preg: 'None', allergy: '', lastVisit: '02 Dec 2026',
+        name: 'Rabindra Mondal', uhid: 'MH-2024-00142', phone: '9876543210', ageSex: '52 yrs / M', cc: 'Fever with Cough / Acute URTI', visitId: 'V001', age: 52, gender: 'Male', preg: 'None', allergy: '', lastVisit: _livePastDate(2),
         visits: [
           {
-            visitId: 'V001', date: '02 Dec 2026', cc: 'Fever with Cough / Acute URTI', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V001', date: _livePastDate(2), cc: 'Fever with Cough / Acute URTI', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'J06.9', desc: 'Acute Upper Respiratory Infection' }, { code: 'R05', desc: 'Cough' }],
             rxRows: [{ generic: 'Paracetamol', brand: 'Crocin', dose: '500 mg', freq: 'TID × 5 days', note: 'Take after meals. Avoid alcohol.' },
             { generic: 'Cetirizine', brand: 'Alerid', dose: '10 mg', freq: 'OD at night × 5 days', note: 'May cause drowsiness. Avoid driving.' },
@@ -8034,7 +8040,7 @@
             labResults: { CBC: 'Hb 13.2 g/dL, WBC 11,200/mm³ (Neutrophils 72%), ESR 28 mm/hr', CRP: '18 mg/L (elevated)', ChestXRay: 'No consolidation. Mild perihilar haziness.' }
           },
           {
-            visitId: 'V001B', date: '15 Oct 2026', cc: 'Acute URTI / Common Cold', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V001B', date: _livePastDate(50), cc: 'Acute URTI / Common Cold', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'J00', desc: 'Acute Nasopharyngitis (Common Cold)' }],
             rxRows: [{ generic: 'Cetirizine', brand: 'Alerid', dose: '10 mg', freq: 'OD at night × 3 days', note: 'May cause drowsiness.' },
             { generic: 'Paracetamol', brand: 'Crocin', dose: '500 mg', freq: 'SOS (if fever/pain)', note: 'Max 3 tablets/day.' }],
@@ -8043,7 +8049,7 @@
             labResults: {}
           },
           {
-            visitId: 'V001C', date: '03 Jun 2026', cc: 'Hypertension follow-up', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V001C', date: _livePastDate(184), cc: 'Hypertension follow-up', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'I10', desc: 'Essential Hypertension' }],
             rxRows: [{ generic: 'Amlodipine', brand: 'Amlopress', dose: '5 mg', freq: 'OD morning × 30 days', note: 'Check BP weekly.' }],
             invOrdered: ['BP monitoring diary', 'Fasting Lipid Profile', 'Serum Creatinine'],
@@ -8053,10 +8059,10 @@
         ]
       },
       {
-        name: 'Sita Devi', uhid: 'MH-2024-00089', phone: '8765432109', ageSex: '34 yrs / F', cc: 'Cephalgia / Headache', visitId: 'V002', age: 34, gender: 'Female', preg: 'None', allergy: '', lastVisit: '02 Dec 2026',
+        name: 'Sita Devi', uhid: 'MH-2024-00089', phone: '8765432109', ageSex: '34 yrs / F', cc: 'Cephalgia / Headache', visitId: 'V002', age: 34, gender: 'Female', preg: 'None', allergy: '', lastVisit: _livePastDate(2),
         visits: [
           {
-            visitId: 'V002', date: '02 Dec 2026', cc: 'Cephalgia / Headache', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V002', date: _livePastDate(2), cc: 'Cephalgia / Headache', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'G43.9', desc: 'Migraine, unspecified' }, { code: 'R51', desc: 'Headache' }],
             rxRows: [{ generic: 'Sumatriptan', brand: 'Suminat', dose: '50 mg', freq: 'At onset, repeat after 2h if needed (max 2/day)', note: 'Do not use more than 10 days/month.' },
             { generic: 'Paracetamol', brand: 'Crocin', dose: '650 mg', freq: 'SOS for mild headache', note: 'Max 3g/day.' },
@@ -8066,7 +8072,7 @@
             labResults: {}
           },
           {
-            visitId: 'V002B', date: '10 Sep 2026', cc: 'Migraine — acute episode', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V002B', date: _livePastDate(85), cc: 'Migraine — acute episode', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'G43.1', desc: 'Migraine with aura' }],
             rxRows: [{ generic: 'Sumatriptan', brand: 'Suminat', dose: '50 mg', freq: 'Single dose at onset', note: 'Lie in dark quiet room after taking.' },
             { generic: 'Metoclopramide', brand: 'Perinorm', dose: '10 mg', freq: 'OD with sumatriptan if nausea', note: '' }],
@@ -8077,10 +8083,10 @@
         ]
       },
       {
-        name: 'Kartik Ghosh', uhid: 'MH-2024-00205', phone: '7654321098', ageSex: '67 yrs / M', cc: 'Chest Pain / Dyspnoea', visitId: 'V003', age: 67, gender: 'Male', preg: 'None', allergy: 'Aspirin', lastVisit: '02 Dec 2026',
+        name: 'Kartik Ghosh', uhid: 'MH-2024-00205', phone: '7654321098', ageSex: '67 yrs / M', cc: 'Chest Pain / Dyspnoea', visitId: 'V003', age: 67, gender: 'Male', preg: 'None', allergy: 'Aspirin', lastVisit: _livePastDate(2),
         visits: [
           {
-            visitId: 'V003', date: '02 Dec 2026', cc: 'Chest Pain / Dyspnoea', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V003', date: _livePastDate(2), cc: 'Chest Pain / Dyspnoea', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'I20.9', desc: 'Angina Pectoris, unspecified' }, { code: 'R06.0', desc: 'Dyspnoea' }],
             rxRows: [{ generic: 'Isosorbide Mononitrate', brand: 'Monotrate', dose: '20 mg', freq: 'BD × 30 days', note: '⚠️ Aspirin allergy. Do not use NSAIDs. Take in morning and afternoon, NOT at night — hypotension risk.' },
             { generic: 'Atenolol', brand: 'Tenormin', dose: '25 mg', freq: 'OD morning × 30 days', note: 'Do not stop abruptly. Monitor pulse — hold if <50 bpm.' },
@@ -8090,7 +8096,7 @@
             labResults: { ECG: 'ST depression in V4-V6. HR 78 bpm, regular.', TroponinI: '0.04 ng/mL (borderline elevated)', LipidProfile: 'Total Chol 224 mg/dL, LDL 158 mg/dL, HDL 38 mg/dL, TG 192 mg/dL' }
           },
           {
-            visitId: 'V003B', date: '01 Nov 2026', cc: 'Angina Pectoris follow-up', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V003B', date: _livePastDate(33), cc: 'Angina Pectoris follow-up', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'I20.9', desc: 'Angina Pectoris, unspecified' }],
             rxRows: [{ generic: 'Isosorbide Mononitrate', brand: 'Monotrate', dose: '20 mg', freq: 'BD × 30 days', note: '⚠️ Aspirin allergy on file.' },
             { generic: 'Atenolol', brand: 'Tenormin', dose: '25 mg', freq: 'OD × 30 days', note: 'Check pulse before each dose.' },
@@ -8101,7 +8107,7 @@
             labResults: { '2DEcho': 'EF 52%. Mild hypokinesia inferior wall. No RWMA at rest.' }
           },
           {
-            visitId: 'V003C', date: '12 Aug 2026', cc: 'Hypertension + Dyslipidaemia', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V003C', date: _livePastDate(114), cc: 'Hypertension + Dyslipidaemia', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'I10', desc: 'Essential Hypertension' }, { code: 'E78.5', desc: 'Hyperlipidaemia' }],
             rxRows: [{ generic: 'Amlodipine', brand: 'Amlopress', dose: '5 mg', freq: 'OD morning × 30 days', note: '⚠️ Aspirin allergy on file.' },
             { generic: 'Atorvastatin', brand: 'Atorva', dose: '20 mg', freq: 'OD at night × 30 days', note: 'Check LFT at 3 months.' }],
@@ -8112,10 +8118,10 @@
         ]
       },
       {
-        name: 'Priya Sarkar', uhid: 'MH-2024-00311', phone: '6543210987', ageSex: '28 yrs / F', cc: 'Fungal Infection / Tinea Corporis', visitId: 'V004', age: 28, gender: 'Female', preg: 'None', allergy: '', lastVisit: '02 Dec 2026',
+        name: 'Priya Sarkar', uhid: 'MH-2024-00311', phone: '6543210987', ageSex: '28 yrs / F', cc: 'Fungal Infection / Tinea Corporis', visitId: 'V004', age: 28, gender: 'Female', preg: 'None', allergy: '', lastVisit: _livePastDate(2),
         visits: [
           {
-            visitId: 'V004', date: '02 Dec 2026', cc: 'Fungal Infection / Tinea Corporis', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V004', date: _livePastDate(2), cc: 'Fungal Infection / Tinea Corporis', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'B35.4', desc: 'Tinea Corporis (Ringworm of the Body)' }],
             rxRows: [{ generic: 'Fluconazole', brand: 'Forcan', dose: '150 mg', freq: 'Once weekly × 4 weeks', note: 'Take with or without food. Avoid alcohol.' },
             { generic: 'Clotrimazole 1%', brand: 'Canesten Cream', dose: 'Apply thin layer', freq: 'BD × 4 weeks (topical)', note: 'Apply beyond the lesion margin. Wash hands after application.' }],
@@ -8126,10 +8132,10 @@
         ]
       },
       {
-        name: 'Mohan Sharma', uhid: 'MH-2024-00078', phone: '5432109876', ageSex: '45 yrs / M', cc: 'Type 2 Diabetes Mellitus — Follow-up', visitId: 'V005', age: 45, gender: 'Male', preg: 'None', allergy: '', lastVisit: '29 Nov 2026',
+        name: 'Mohan Sharma', uhid: 'MH-2024-00078', phone: '5432109876', ageSex: '45 yrs / M', cc: 'Type 2 Diabetes Mellitus — Follow-up', visitId: 'V005', age: 45, gender: 'Male', preg: 'None', allergy: '', lastVisit: _livePastDate(5),
         visits: [
           {
-            visitId: 'V005', date: '29 Nov 2026', cc: 'Type 2 Diabetes Mellitus — Follow-up', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V005', date: _livePastDate(5), cc: 'Type 2 Diabetes Mellitus — Follow-up', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'E11.9', desc: 'Type 2 Diabetes Mellitus without complications' }],
             rxRows: [{ generic: 'Metformin', brand: 'Glyciphage', dose: '500 mg', freq: 'BD with meals × 30 days', note: 'Take with meals to reduce GI side effects.' },
             { generic: 'Glimepiride', brand: 'Amaryl', dose: '1 mg', freq: 'OD before breakfast × 30 days', note: 'Watch for hypoglycaemia — carry sugar tablets.' }],
@@ -8138,7 +8144,7 @@
             labResults: { FBS: '148 mg/dL', PPBS: '212 mg/dL', HbA1c: '7.8%', Creatinine: '1.0 mg/dL', UrineAlbumin: '18 mg/g creatinine (normal <30)' }
           },
           {
-            visitId: 'V005B', date: '30 Aug 2026', cc: 'DM2 + Dyslipidaemia review', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V005B', date: _livePastDate(96), cc: 'DM2 + Dyslipidaemia review', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'E11.9', desc: 'Type 2 Diabetes Mellitus' }, { code: 'E78.5', desc: 'Hyperlipidaemia' }],
             rxRows: [{ generic: 'Metformin', brand: 'Glyciphage', dose: '500 mg', freq: 'BD with meals', note: 'Take with meals.' },
             { generic: 'Atorvastatin', brand: 'Atorva', dose: '10 mg', freq: 'OD at night × 30 days', note: 'Check LFT at 3 months.' }],
@@ -8147,7 +8153,7 @@
             labResults: { HbA1c: '8.2%', LipidProfile: 'LDL 148 mg/dL, HDL 40 mg/dL, TG 188 mg/dL', LFT: 'Normal' }
           },
           {
-            visitId: 'V005C', date: '01 Jun 2026', cc: 'Diabetes Mellitus / Hyperglycaemia', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V005C', date: _livePastDate(186), cc: 'Diabetes Mellitus / Hyperglycaemia', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'E11.9', desc: 'Type 2 Diabetes Mellitus' }, { code: 'R73.09', desc: 'Hyperglycaemia' }],
             rxRows: [{ generic: 'Metformin', brand: 'Glyciphage', dose: '500 mg', freq: 'OD with dinner × 30 days (starting dose)', note: 'Start low dose, increase after 2 weeks if tolerated.' }],
             invOrdered: ['FBS', 'PPBS', 'HbA1c', 'Lipid Profile', 'Renal Function Test', 'Urine Routine'],
@@ -8157,10 +8163,10 @@
         ]
       },
       {
-        name: 'Ananya Roy', uhid: 'MH-2024-00099', phone: '4321098765', ageSex: '19 yrs / F', cc: 'Acne Vulgaris', visitId: 'V006', age: 19, gender: 'Female', preg: 'None', allergy: '', lastVisit: '28 Nov 2026',
+        name: 'Ananya Roy', uhid: 'MH-2024-00099', phone: '4321098765', ageSex: '19 yrs / F', cc: 'Acne Vulgaris', visitId: 'V006', age: 19, gender: 'Female', preg: 'None', allergy: '', lastVisit: _livePastDate(6),
         visits: [
           {
-            visitId: 'V006', date: '28 Nov 2026', cc: 'Acne Vulgaris', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V006', date: _livePastDate(6), cc: 'Acne Vulgaris', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'L70.0', desc: 'Acne Vulgaris' }],
             rxRows: [{ generic: 'Doxycycline', brand: 'Doxt-SL', dose: '100 mg', freq: 'OD after food × 6 weeks', note: 'Take with full glass of water. Avoid lying down after. Use sunscreen — photosensitivity risk.' },
             { generic: 'Adapalene 0.1%', brand: 'Deriva Gel', dose: 'Apply pea-sized amount', freq: 'OD at night (topical)', note: 'Apply only to affected areas. Avoid eyes and lips. Use moisturiser.' },
@@ -8170,7 +8176,7 @@
             labResults: {}
           },
           {
-            visitId: 'V006B', date: '05 Oct 2026', cc: 'Acne Vulgaris follow-up', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V006B', date: _livePastDate(60), cc: 'Acne Vulgaris follow-up', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'L70.0', desc: 'Acne Vulgaris' }],
             rxRows: [{ generic: 'Doxycycline', brand: 'Doxt-SL', dose: '100 mg', freq: 'OD after food × 4 more weeks', note: 'Complete the course.' },
             { generic: 'Adapalene 0.1%', brand: 'Deriva Gel', dose: 'Apply pea-sized amount', freq: 'OD at night', note: 'Mild peeling is normal — reduce frequency if excessive.' }],
@@ -8181,10 +8187,10 @@
         ]
       },
       {
-        name: 'Suresh Kumar', uhid: 'MH-2024-00167', phone: '3210987654', ageSex: '58 yrs / M', cc: 'Hypertension follow-up', visitId: 'V007', age: 58, gender: 'Male', preg: 'None', allergy: 'Penicillin', lastVisit: '25 Nov 2026',
+        name: 'Suresh Kumar', uhid: 'MH-2024-00167', phone: '3210987654', ageSex: '58 yrs / M', cc: 'Hypertension follow-up', visitId: 'V007', age: 58, gender: 'Male', preg: 'None', allergy: 'Penicillin', lastVisit: _livePastDate(9),
         visits: [
           {
-            visitId: 'V007', date: '25 Nov 2026', cc: 'Hypertension follow-up', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V007', date: _livePastDate(9), cc: 'Hypertension follow-up', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'I10', desc: 'Essential Hypertension' }],
             rxRows: [{ generic: 'Telmisartan', brand: 'Telma', dose: '40 mg', freq: 'OD morning × 30 days', note: '⚠️ Penicillin allergy. Take in the morning. Monitor BP weekly.' },
             { generic: 'Amlodipine', brand: 'Amlopress', dose: '5 mg', freq: 'OD × 30 days', note: 'Check for ankle swelling.' }],
@@ -8193,7 +8199,7 @@
             labResults: { RFT: 'Creatinine 1.2 mg/dL, Urea 36 mg/dL — Normal', ECG: 'Normal sinus rhythm. No ST changes.', LipidProfile: 'LDL 122 mg/dL, HDL 44 mg/dL, TG 152 mg/dL' }
           },
           {
-            visitId: 'V007B', date: '10 Sep 2026', cc: 'Hypertension + Headache', dr: 'Dr. Silbhadra Samat',
+            visitId: 'V007B', date: _livePastDate(85), cc: 'Hypertension + Headache', dr: 'Dr. Silbhadra Samat',
             dxList: [{ code: 'I10', desc: 'Essential Hypertension' }, { code: 'R51', desc: 'Headache' }],
             rxRows: [{ generic: 'Telmisartan', brand: 'Telma', dose: '40 mg', freq: 'OD morning × 30 days', note: '⚠️ Penicillin allergy.' },
             { generic: 'Paracetamol', brand: 'Crocin', dose: '500 mg', freq: 'TID × 3 days (for headache)', note: 'Avoid if liver issues.' }],
