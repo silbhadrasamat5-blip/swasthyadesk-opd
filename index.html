@@ -3520,7 +3520,7 @@ function setAuthBtnLoading(btnId, loading, label) {
 function enterApp(displayName) {
   // Update sidebar user pill with the logged-in user's name
   if(displayName) {
-    const initials = displayName.split(' ').map(w=>w[0]).replace(/[^A-Z]/gi,'').join('').toUpperCase().slice(0,2)
+    const initials = displayName.split(' ').map(w=>w[0]).join('').replace(/[^A-Z]/gi,'').toUpperCase().slice(0,2)
     const avatarEl = document.querySelector('.sidebar .avatar')
     const nameEl   = document.querySelector('.sidebar .user-info .name')
     const roleEl   = document.querySelector('.sidebar .user-info .role')
@@ -5078,8 +5078,8 @@ let visitCounter = 100
 function genVisitId(){ return 'V' + String(++visitCounter).padStart(3,'0') }
 
 // ─── Register new patient ────────────────────────────────────────────
-const SUPABASE_URL = 'https://lqllatorkxrcelpgddxr.supabase.co'
-const SUPABASE_KEY = 'sb_publishable_SQD6PhJf3oMEIe9cdwhl8A_-uJ_da5f' // anon/publishable key
+const SUPABASE_URL = 'https://uqllatorkxrcelpgddxr.supabase.co'
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxaWxhdG9ya3h2Y2RwZ2R4bHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTg4NDAsImV4cCI6MjExMTc3NDg0MH0.Zm1K-egwQdDc32zmp0bGBU2KXqT8w8_4BhVoKKvzmAE' // anon key
 
 async function savePatientToSupabase(patientObj) {
   if(!SUPABASE_KEY) return // skip if no key configured
