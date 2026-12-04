@@ -4027,7 +4027,7 @@ function renderOPDQueue() {
       <td><span class="badge badge-warning">Waiting</span></td>
       <td style="white-space:nowrap">
         <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();startConsultation('${p.uhid}')">▶ EMR</button>
-        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="event.stopPropagation();deleteQueueEntry('${p.uhid}')">Delete</button>
+        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="event.stopPropagation();forceDeleteVisit('${p.uhid}')">Delete</button>
       </td>
     </tr>`).join('')
 }
@@ -4052,7 +4052,7 @@ function renderRegistry() {
       <td>${p.lastVisit||''}</td>
       <td style="white-space:nowrap" onclick="event.stopPropagation()">
         <button class="btn btn-ghost btn-sm" onclick="viewPatient('${p.uhid}')">View</button>
-        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="deletePatient('${p.uhid}')">Delete</button>
+        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeletePatient('${p.uhid}')">Delete</button>
       </td>
     </tr>`).join('')
 }
@@ -4082,7 +4082,7 @@ function renderLabTable() {
         <td>${o.orderedBy||''}</td>
         <td><span id="lab-status-${o.id}" class="badge ${badgeCls}">${o.status}</span></td>
         <td onclick="event.stopPropagation()" style="white-space:nowrap">
-          <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="deleteLabOrder('${o.id}')">Delete</button>
+          <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeleteLabOrder('${o.id}')">Delete</button>
         </td>
       </tr>`
     }).join('')
@@ -4112,90 +4112,121 @@ function renderApptTable() {
       <td>${a.age||''}</td><td>${a.type||''}</td><td>${a.doctor||''}</td>
       <td style="white-space:nowrap"><span class="badge ${badgeCls} appt-status-badge" data-id="${a.id}" onclick="cycleApptStatus('${a.id}',this)">${a.status}</span>${emrBtn}</td>
       <td onclick="event.stopPropagation()" style="white-space:nowrap">
-        <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="deleteApptEntry('${a.id}')">Delete</button>
+        <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="forceDeleteAppointment('${a.id}')">Delete</button>
       </td>
     </tr>`
   }).join('')
 }
 
 /* ── Delete helpers ─────────────────────────────────────── */
-/* ── Supabase REST delete helper ────────────────────────── */
-async function _sbDelete(table, column, value) {
+/* ══════════════════════════════════════════════════════════
+   FORCE-DELETE FUNCTIONS  v2
+   Pattern: synchronous state+UI update FIRST, then fire-and-
+   forget Supabase DELETE in background. Never async on the
+   main path so onclick never swallows an unhandled rejection.
+   All attached to window.* to avoid any name-shadow issues.
+   ══════════════════════════════════════════════════════════ */
+
+// Internal: fire Supabase DELETE and log errors — never awaited by callers
+function _sbFireDelete(table, column, value) {
   if (!SUPABASE_KEY) return
-  try {
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/${table}?${column}=eq.${encodeURIComponent(value)}`,
-      { method:'DELETE',
-        headers:{ 'apikey':SUPABASE_KEY, 'Authorization':'Bearer '+SUPABASE_KEY, 'Prefer':'return=minimal' }
-      }
-    )
-    if (!res.ok) {
-      const txt = await res.text().catch(()=>'')
-      console.error(`Supabase DELETE ${table} [${column}=${value}] failed ${res.status}:`, txt)
+  fetch(
+    SUPABASE_URL + '/rest/v1/' + table + '?' + column + '=eq.' + encodeURIComponent(String(value)),
+    { method: 'DELETE',
+      headers: { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY, 'Prefer': 'return=minimal' }
     }
-  } catch(e) {
-    console.error(`Supabase DELETE ${table} [${column}=${value}] error:`, e.message)
-  }
+  ).then(function(res) {
+    if (!res.ok) res.text().then(function(t) {
+      console.error('Supabase DELETE ' + table + ' [' + column + '=' + value + '] ' + res.status + ':', t)
+    })
+  }).catch(function(e) {
+    console.error('Supabase DELETE ' + table + ' [' + column + '=' + value + '] error:', e.message)
+  })
 }
 
-async function deletePatient(identifier) {
-  if (!confirm('Delete this patient and all linked visits, lab orders and appointments? This cannot be undone.')) return
-  // Find patient — match by uhid (string-safe)
-  const patient = PATIENTS.find(p =>
-    String(p.id) === String(identifier) || String(p.uhid) === String(identifier)
-  )
-  const targetUhid = patient ? String(patient.uhid) : String(identifier)
-  const targetId   = patient && patient.id ? String(patient.id) : null
+window.forceDeletePatient = function(identifier) {
+  if (!confirm('Delete this patient and all linked visits, lab orders and appointments?\nThis cannot be undone.')) return
 
-  // 1. Remove from in-memory arrays immediately (UI feels instant)
-  PATIENTS      = PATIENTS.filter(p => String(p.uhid) !== targetUhid)
-  LAB_ORDERS    = LAB_ORDERS.filter(o => String(o.uhid) !== targetUhid)
-  APPOINTMENTS  = APPOINTMENTS.filter(a => String(a.uhid) !== targetUhid)
+  // Resolve patient object — match id OR uhid, all as strings
+  var patient = null
+  for (var i = 0; i < PATIENTS.length; i++) {
+    if (String(PATIENTS[i].id) === String(identifier) || String(PATIENTS[i].uhid) === String(identifier)) {
+      patient = PATIENTS[i]; break
+    }
+  }
+  var targetUhid = patient ? String(patient.uhid) : String(identifier)
+  var targetId   = (patient && patient.id) ? String(patient.id) : null
 
-  // 2. Persist to localStorage
+  // ── 1. Synchronous state update ──
+  PATIENTS     = PATIENTS.filter(function(p) { return String(p.uhid) !== targetUhid })
+  LAB_ORDERS   = LAB_ORDERS.filter(function(o) { return String(o.uhid) !== targetUhid })
+  APPOINTMENTS = APPOINTMENTS.filter(function(a) { return String(a.uhid) !== targetUhid })
+
+  // ── 2. Persist ──
   savePatients(); saveLabOrders(); saveAppointments()
 
-  // 3. Re-render all tables and update KPI counters
-  renderRegistry(); renderOPDQueue(); renderLabTable(); renderApptTable()
-  updateDashboardStats(); updateOPDStats()
+  // ── 3. Re-render everything + update KPIs ──
+  if (typeof renderRegistry       === 'function') renderRegistry()
+  if (typeof renderOPDQueue       === 'function') renderOPDQueue()
+  if (typeof renderLabTable       === 'function') renderLabTable()
+  if (typeof renderApptTable      === 'function') renderApptTable()
+  if (typeof updateDashboardStats === 'function') updateDashboardStats()
+  if (typeof updateOPDStats       === 'function') updateOPDStats()
 
-  // 4. Fire Supabase deletes asynchronously (errors go to console only)
-  if (SUPABASE_KEY) {
-    // Delete by UUID if available, then also by uhid as belt-and-suspenders
-    if (targetId) await _sbDelete('patients', 'id', targetId)
-    else          await _sbDelete('patients', 'uhid', targetUhid)
-    // Linked rows — always keyed by uhid in this schema
-    await _sbDelete('visits',       'uhid', targetUhid)
-    await _sbDelete('lab_orders',   'uhid', targetUhid)
-    await _sbDelete('appointments', 'uhid', targetUhid)
-  }
+  // ── 4. Toast ──
+  showToast('Patient deleted successfully')
+
+  // ── 5. Background Supabase deletes (non-blocking) ──
+  if (targetId) _sbFireDelete('patients', 'id', targetId)
+  else          _sbFireDelete('patients', 'uhid', targetUhid)
+  _sbFireDelete('visits',       'uhid', targetUhid)
+  _sbFireDelete('lab_orders',   'uhid', targetUhid)
+  _sbFireDelete('appointments', 'uhid', targetUhid)
 }
 
-function deleteQueueEntry(uhid) {
+// Keep old name as alias so any residual onclick="deletePatient(...)" still works
+window.deletePatient = window.forceDeletePatient
+
+window.forceDeleteVisit = function(uhid) {
   if (!confirm('Remove this patient from the OPD queue?')) return
-  const p = PATIENTS.find(x => String(x.uhid) === String(uhid))
+  var p = null
+  for (var i = 0; i < PATIENTS.length; i++) {
+    if (String(PATIENTS[i].uhid) === String(uhid)) { p = PATIENTS[i]; break }
+  }
   if (p) { p._inQueue = false; p._inProgress = false }
   savePatients()
-  renderOPDQueue(); updateOPDStats()
+  if (typeof renderOPDQueue  === 'function') renderOPDQueue()
+  if (typeof updateOPDStats  === 'function') updateOPDStats()
+  showToast('Removed from OPD queue')
 }
 
-async function deleteLabOrder(id) {
+window.deleteQueueEntry = window.forceDeleteVisit
+
+window.forceDeleteLabOrder = function(id) {
   if (!confirm('Delete this lab order?')) return
-  const targetId = String(id)
-  LAB_ORDERS = LAB_ORDERS.filter(o => String(o.id) !== targetId)
-  saveLabOrders(); renderLabTable()
+  var targetId = String(id)
+  LAB_ORDERS = LAB_ORDERS.filter(function(o) { return String(o.id) !== targetId })
+  saveLabOrders()
+  if (typeof renderLabTable === 'function') renderLabTable()
+  showToast('Lab order deleted')
   // Supabase: lab_orders table uses order_id column
-  await _sbDelete('lab_orders', 'order_id', targetId)
+  _sbFireDelete('lab_orders', 'order_id', targetId)
 }
 
-async function deleteApptEntry(id) {
+window.deleteLabOrder = window.forceDeleteLabOrder
+
+window.forceDeleteAppointment = function(id) {
   if (!confirm('Delete this appointment?')) return
-  const targetId = String(id)
-  APPOINTMENTS = APPOINTMENTS.filter(a => String(a.id) !== targetId)
-  saveAppointments(); renderApptTable()
+  var targetId = String(id)
+  APPOINTMENTS = APPOINTMENTS.filter(function(a) { return String(a.id) !== targetId })
+  saveAppointments()
+  if (typeof renderApptTable === 'function') renderApptTable()
+  showToast('Appointment deleted')
   // Supabase: appointments table uses id column
-  await _sbDelete('appointments', 'id', targetId)
+  _sbFireDelete('appointments', 'id', targetId)
 }
+
+window.deleteApptEntry = window.forceDeleteAppointment
 
 /* ── Ward localStorage persistence ─────────────────────── */
 function loadWardBeds() {
