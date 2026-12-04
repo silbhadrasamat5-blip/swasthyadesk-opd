@@ -938,10 +938,10 @@
       <!-- OPD LIST -->
       <div class="screen active" id="screen-opd">
         <div class="stats-row">
-          <div class="stat-card"><div class="stat-label">Total Visits Today</div><div class="stat-val">24</div><div class="stat-sub">↑ 3 from yesterday</div></div>
-          <div class="stat-card"><div class="stat-label">Waiting</div><div class="stat-val" style="color:var(--warning)">7</div><div class="stat-sub">Avg. wait 14 min</div></div>
-          <div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-val" style="color:var(--accent)">3</div><div class="stat-sub">With doctor now</div></div>
-          <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-val" style="color:var(--success)">14</div><div class="stat-sub">Today</div></div>
+          <div class="stat-card"><div class="stat-label">Total Visits Today</div><div class="stat-val" id="stat-opd-total">0</div><div class="stat-sub">Registered today</div></div>
+          <div class="stat-card"><div class="stat-label">Waiting</div><div class="stat-val" id="stat-opd-waiting" style="color:var(--warning)">0</div><div class="stat-sub">In queue</div></div>
+          <div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-val" id="stat-opd-inprogress" style="color:var(--accent)">0</div><div class="stat-sub">With doctor now</div></div>
+          <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-val" id="stat-opd-done" style="color:var(--success)">0</div><div class="stat-sub">Today</div></div>
         </div>
         <div class="card">
           <div class="card-header">
@@ -1181,11 +1181,14 @@
             <button class="btn btn-primary btn-sm" onclick="document.getElementById('patient-modal').classList.add('open');clearPatientModal()">+ Register Patient</button>
           </div>
           <table>
-            <thead><tr><th>UHID</th><th>Name</th><th>Age / Sex</th><th>Mobile</th><th>Last Visit</th><th>Action</th></tr></thead>
-            <tbody id="registry-tbody">
-              <!-- Populated dynamically from PATIENTS localStorage store -->
-            </tbody>
+            <thead><tr><th>UHID</th><th>Name</th><th>Age / Sex</th><th>Mobile</th><th>Allergy</th><th>Last Visit</th><th>Action</th></tr></thead>
+            <tbody id="registry-tbody"></tbody>
           </table>
+          <div id="registry-empty-state" style="display:none;padding:40px;text-align:center;color:var(--text-muted)">
+            <div style="font-size:36px;margin-bottom:10px">👥</div>
+            <div style="font-weight:600;margin-bottom:4px">No patients registered yet</div>
+            <div style="font-size:13px">Use "Register New Patient" above to add your first patient.</div>
+          </div>
         </div>
       </div>
 
@@ -1200,7 +1203,7 @@
         <div class="card">
           <div class="card-header"><div class="card-title">Lab Orders</div><button class="btn btn-primary btn-sm" onclick="openNewLabOrder()">+ New Order</button></div>
           <table>
-            <thead><tr><th>Order ID</th><th>Patient</th><th>Tests</th><th>Priority</th><th>Ordered By</th><th>Status</th></tr></thead>
+            <thead><tr><th>Order ID</th><th>Patient</th><th>Tests</th><th>Priority</th><th>Ordered By</th><th>Status</th><th>Action</th></tr></thead>
             <tbody id="lab-tbody">
               <!-- Populated dynamically from lab orders store -->
             </tbody>
@@ -1217,7 +1220,7 @@
         <div class="card">
           <div class="card-header"><div class="card-title" id="appt-header-title">Today's Appointments</div><button class="btn btn-primary btn-sm" onclick="openBookAppt()">+ Book</button></div>
           <table>
-            <thead><tr><th>Time</th><th>Patient</th><th>Age</th><th>Type</th><th>Doctor</th><th>Status / Action</th></tr></thead>
+            <thead><tr><th>Time</th><th>Patient</th><th>Age</th><th>Type</th><th>Doctor</th><th>Status / Action</th><th>Del</th></tr></thead>
             <tbody id="appt-tbody">
               <!-- Populated dynamically from appointments store -->
             </tbody>
@@ -1241,15 +1244,15 @@
           </div>
           <div class="card" style="padding:16px 18px">
             <div style="font-size:11px;font-weight:700;color:var(--danger);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Occupied</div>
-            <div id="ward-stat-occupied" style="font-size:28px;font-weight:800;color:var(--danger)">3</div>
+            <div id="ward-stat-occupied" style="font-size:28px;font-weight:800;color:var(--danger)">0</div>
           </div>
           <div class="card" style="padding:16px 18px">
             <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Available</div>
-            <div id="ward-stat-available" style="font-size:28px;font-weight:800;color:#15803d">13</div>
+            <div id="ward-stat-available" style="font-size:28px;font-weight:800;color:#15803d">16</div>
           </div>
           <div class="card" style="padding:16px 18px">
             <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Avg LOS (days)</div>
-            <div style="font-size:28px;font-weight:800;color:var(--accent)">1.4</div>
+            <div id="ward-stat-los" style="font-size:28px;font-weight:800;color:var(--accent)">—</div>
           </div>
         </div>
 
@@ -3986,11 +3989,28 @@ function saveAppointments() {
 
 // ── Dynamic render helpers ──────────────────────────────────────────────────
 
+function updateOPDStats() {
+  const today = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})
+  const queuePts = PATIENTS.filter(p => p._inQueue)
+  const todayPts = PATIENTS.filter(p => p.lastVisit === today)
+  const donePts  = PATIENTS.filter(p => p._visitDone && p.lastVisit === today)
+  const inProg   = PATIENTS.filter(p => p._inProgress)
+  const elT = document.getElementById('stat-opd-total')
+  const elW = document.getElementById('stat-opd-waiting')
+  const elI = document.getElementById('stat-opd-inprogress')
+  const elD = document.getElementById('stat-opd-done')
+  if (elT) elT.textContent = todayPts.length
+  if (elW) elW.textContent = queuePts.length
+  if (elI) elI.textContent = inProg.length
+  if (elD) elD.textContent = donePts.length
+}
+
 function renderOPDQueue() {
   const tbody = document.getElementById('opd-queue-tbody')
   const empty = document.getElementById('opd-empty-state')
   if (!tbody) return
   const active = PATIENTS.filter(p => p._inQueue)
+  updateOPDStats()
   if (!active.length) {
     tbody.innerHTML = ''
     if (empty) empty.style.display = 'block'
@@ -4005,17 +4025,23 @@ function renderOPDQueue() {
       <td>${p.cc||''}</td>
       <td>${p.allergy ? '<span class="badge badge-danger">⚠ '+p.allergy+'</span>' : '<span style="color:var(--text-muted)">None</span>'}</td>
       <td><span class="badge badge-warning">Waiting</span></td>
-      <td><button class="btn btn-primary btn-sm" onclick="event.stopPropagation();startConsultation('${p.uhid}')">▶ EMR</button></td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();startConsultation('${p.uhid}')">▶ EMR</button>
+        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="event.stopPropagation();deleteQueueEntry('${p.uhid}')">Delete</button>
+      </td>
     </tr>`).join('')
 }
 
 function renderRegistry() {
   const tbody = document.getElementById('registry-tbody')
+  const empty = document.getElementById('registry-empty-state')
   if (!tbody) return
   if (!PATIENTS.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:28px">No patients registered yet.</td></tr>`
+    tbody.innerHTML = ''
+    if (empty) empty.style.display = 'block'
     return
   }
+  if (empty) empty.style.display = 'none'
   tbody.innerHTML = PATIENTS.map(p => `
     <tr onclick="viewPatient('${p.uhid}')">
       <td class="uhid">${p.uhid}</td>
@@ -4024,6 +4050,10 @@ function renderRegistry() {
       <td>${p.phone||''}</td>
       <td>${p.allergy ? '<span class="badge badge-danger">⚠ '+p.allergy+'</span>' : '<span style="color:var(--text-muted)">None</span>'}</td>
       <td>${p.lastVisit||''}</td>
+      <td style="white-space:nowrap" onclick="event.stopPropagation()">
+        <button class="btn btn-ghost btn-sm" onclick="viewPatient('${p.uhid}')">View</button>
+        <button class="btn btn-sm" style="margin-left:5px;background:#dc2626;color:#fff;border-color:#dc2626" onclick="deletePatient('${p.uhid}')">Delete</button>
+      </td>
     </tr>`).join('')
 }
 
@@ -4051,6 +4081,9 @@ function renderLabTable() {
         <td><span class="badge ${priCls}">${o.priority}</span></td>
         <td>${o.orderedBy||''}</td>
         <td><span id="lab-status-${o.id}" class="badge ${badgeCls}">${o.status}</span></td>
+        <td onclick="event.stopPropagation()" style="white-space:nowrap">
+          <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="deleteLabOrder('${o.id}')">Delete</button>
+        </td>
       </tr>`
     }).join('')
   }
@@ -4077,9 +4110,63 @@ function renderApptTable() {
       <td><b>${a.time||''}</b></td>
       <td class="appt-patient-name" onclick="viewPatient('${a.uhid}')">${a.patient}</td>
       <td>${a.age||''}</td><td>${a.type||''}</td><td>${a.doctor||''}</td>
-      <td><span class="badge ${badgeCls} appt-status-badge" data-id="${a.id}" onclick="cycleApptStatus('${a.id}',this)">${a.status}</span>${emrBtn}</td>
+      <td style="white-space:nowrap"><span class="badge ${badgeCls} appt-status-badge" data-id="${a.id}" onclick="cycleApptStatus('${a.id}',this)">${a.status}</span>${emrBtn}</td>
+      <td onclick="event.stopPropagation()" style="white-space:nowrap">
+        <button class="btn btn-sm" style="background:#dc2626;color:#fff;border-color:#dc2626" onclick="deleteApptEntry('${a.id}')">Delete</button>
+      </td>
     </tr>`
   }).join('')
+}
+
+/* ── Delete helpers ─────────────────────────────────────── */
+function deletePatient(uhid) {
+  if (!confirm('Delete this patient and all linked lab/appointment records? This cannot be undone.')) return
+  PATIENTS = PATIENTS.filter(p => p.uhid !== uhid)
+  LAB_ORDERS = LAB_ORDERS.filter(o => o.uhid !== uhid)
+  APPOINTMENTS = APPOINTMENTS.filter(a => a.uhid !== uhid)
+  savePatients(); saveLabOrders(); saveAppointments()
+  renderRegistry(); renderOPDQueue(); renderLabTable(); renderApptTable()
+  updateDashboardStats(); updateOPDStats()
+}
+
+function deleteQueueEntry(uhid) {
+  if (!confirm('Remove this patient from the OPD queue?')) return
+  const p = PATIENTS.find(x => x.uhid === uhid)
+  if (p) { p._inQueue = false; p._inProgress = false }
+  savePatients()
+  renderOPDQueue(); updateOPDStats()
+}
+
+function deleteLabOrder(id) {
+  if (!confirm('Delete this lab order?')) return
+  LAB_ORDERS = LAB_ORDERS.filter(o => o.id !== id)
+  saveLabOrders(); renderLabTable()
+}
+
+function deleteApptEntry(id) {
+  if (!confirm('Delete this appointment?')) return
+  APPOINTMENTS = APPOINTMENTS.filter(a => a.id !== id)
+  saveAppointments(); renderApptTable()
+}
+
+/* ── Ward localStorage persistence ─────────────────────── */
+function loadWardBeds() {
+  if (!_currentUserId) return
+  const key = `sd_${_currentUserId}_ward_beds`
+  const saved = localStorage.getItem(key)
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved)
+      if (Array.isArray(parsed) && parsed.length === WARD_BEDS.length) {
+        parsed.forEach((b, i) => { WARD_BEDS[i] = Object.assign({}, WARD_BEDS[i], b) })
+      }
+    } catch(e) {}
+  }
+}
+
+function saveWardBeds() {
+  if (!_currentUserId) return
+  localStorage.setItem(`sd_${_currentUserId}_ward_beds`, JSON.stringify(WARD_BEDS))
 }
 
 function refreshPatientDropdowns() {
@@ -6328,13 +6415,13 @@ function loadTheme() {
 
 const WARD_BEDS = [
   // id, ward, label, status: 'available'|'occupied', patient, uhid, since, notes
-  { id:'BED-GM-01', ward:'general-male',   label:'GM-01', status:'occupied',  patient:'Kartik Ghosh',  uhid:'MH-2024-00205', since:'02 Dec, 09:30', notes:'Fever, observation' },
+  { id:'BED-GM-01', ward:'general-male',   label:'GM-01', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GM-02', ward:'general-male',   label:'GM-02', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GM-03', ward:'general-male',   label:'GM-03', status:'available', patient:'', uhid:'', since:'', notes:'' },
-  { id:'BED-GM-04', ward:'general-male',   label:'GM-04', status:'occupied',  patient:'Mohan Sharma', uhid:'MH-2024-00078', since:'01 Dec, 14:00', notes:'Post-procedure rest' },
+  { id:'BED-GM-04', ward:'general-male',   label:'GM-04', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GM-05', ward:'general-male',   label:'GM-05', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GM-06', ward:'general-male',   label:'GM-06', status:'available', patient:'', uhid:'', since:'', notes:'' },
-  { id:'BED-GF-01', ward:'general-female', label:'GF-01', status:'occupied',  patient:'Sita Devi',    uhid:'MH-2024-00089', since:'02 Dec, 09:15', notes:'Observation, stable' },
+  { id:'BED-GF-01', ward:'general-female', label:'GF-01', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GF-02', ward:'general-female', label:'GF-02', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GF-03', ward:'general-female', label:'GF-03', status:'available', patient:'', uhid:'', since:'', notes:'' },
   { id:'BED-GF-04', ward:'general-female', label:'GF-04', status:'available', patient:'', uhid:'', since:'', notes:'' },
@@ -6377,9 +6464,22 @@ function updateWardStats() {
   var el1 = document.getElementById('ward-stat-total')
   var el2 = document.getElementById('ward-stat-occupied')
   var el3 = document.getElementById('ward-stat-available')
+  var elLos = document.getElementById('ward-stat-los')
   if (el1) el1.textContent = total
   if (el2) el2.textContent = occupied
   if (el3) el3.textContent = total - occupied
+  if (elLos) {
+    var occupiedBeds = WARD_BEDS.filter(function(b) { return b.status === 'occupied' && b.since })
+    if (!occupiedBeds.length) { elLos.textContent = '—'; return }
+    var now = Date.now()
+    var totalDays = occupiedBeds.reduce(function(sum, b) {
+      var since = new Date(b.since)
+      var ms = isNaN(since) ? 0 : now - since.getTime()
+      return sum + ms / (1000 * 60 * 60 * 24)
+    }, 0)
+    var avg = totalDays / occupiedBeds.length
+    elLos.textContent = avg < 1 ? '< 1' : avg.toFixed(1)
+  }
 }
 
 function openBedDetail(bedId) {
@@ -6447,6 +6547,7 @@ function submitAdmit() {
   bed.notes = notes
 
   document.getElementById('admit-bed-modal').classList.remove('open')
+  saveWardBeds()
   renderWard()
   showToast(patientName + ' admitted to ' + bed.label)
 
@@ -6495,6 +6596,7 @@ function dischargePatient(bedId) {
   var name = bed.patient
   bed.status = 'available'; bed.patient = ''; bed.uhid = ''; bed.since = ''; bed.notes = ''
   document.getElementById('bed-detail-modal').classList.remove('open')
+  saveWardBeds()
   renderWard()
   showToast(name + ' discharged — ' + bedId + ' now available')
 }
@@ -7296,6 +7398,7 @@ window._enterDashboard = function(displayName, userId) {
   if(typeof loadPatients      === 'function') loadPatients()
   if(typeof loadLabOrders     === 'function') loadLabOrders()
   if(typeof loadAppointments  === 'function') loadAppointments()
+  if(typeof loadWardBeds      === 'function') loadWardBeds()
 
   // Load user-namespaced clinic settings if present
   try {
