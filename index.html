@@ -3908,6 +3908,8 @@
             <div class="ln-error" id="login-error"></div>
             <button type="button" class="btn btn-login-primary" id="signin-btn"
               onclick="window.handleDirectLogin(event)">Sign In →</button>
+            <button type="button" class="ln-skip-btn" id="skip-login-btn" onclick="window.handleSkipLogin(event)">Skip
+              Login →</button>
           </div>
 
           <!-- Create Account form -->
@@ -9032,8 +9034,8 @@
     function genVisitId() { return 'V' + String(++visitCounter).padStart(3, '0') }
 
     // ─── Register new patient ────────────────────────────────────────────
-    const SUPABASE_URL = 'https://uqllatorkxrcelpgddxr.supabase.co'
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxaWxhdG9ya3h2Y2RwZ2R4bHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTg4NDAsImV4cCI6MjExMTc3NDg0MH0.Zm1K-egwQdDc32zmp0bGBU2KXqT8w8_4BhVoKKvzmAE' // anon key
+    var SUPABASE_URL = 'https://uqllatorkxrcelpgddxr.supabase.co'
+    var SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxaWxhdG9ya3h2Y2RwZ2R4bHJyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTg4NDAsImV4cCI6MjExMTc3NDg0MH0.Zm1K-egwQdDc32zmp0bGBU2KXqT8w8_4BhVoKKvzmAE' // anon key
 
     async function savePatientToSupabase(patientObj) {
       if (!SUPABASE_KEY) return // skip if no key configured
@@ -9396,6 +9398,4 @@
       if (f.hasAsthma) {
         // Non-selective beta-blockers: propranolol, timolol, nadolol, carvedilol, sotalol, pindolol
         const nsBB = ['propranolol', 'timolol', 'nadolol', 'sotalol', 'pindolol']
-        if (nsBB.some(b => dn.includes(b))) warns.push('⚠️ BB/Asthma')
-        // NSAIDs (caution only, not blocked — user may still add)
 ...[truncated for diff preview]
