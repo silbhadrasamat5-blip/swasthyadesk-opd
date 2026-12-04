@@ -6232,30 +6232,55 @@ function generatePrescription() {
 
   const html=`<div style="border:2px solid #1e3a5f;border-radius:12px;overflow:hidden;max-width:720px;margin:0 auto;font-family:Arial,sans-serif;font-size:13px;color:#1e293b;position:relative">
 
-  <!-- CADUCEUS WATERMARK -->
-  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;opacity:0.07;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 280" width="320" height="320" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Staff / Rod -->
-      <line x1="100" y1="10" x2="100" y2="270" stroke="#000" stroke-width="6"/>
-      <!-- Wings -->
-      <path d="M100 38 C80 20, 40 18, 30 35 C20 52, 50 58, 100 48" stroke="#000" stroke-width="4" fill="none"/>
-      <path d="M100 38 C120 20, 160 18, 170 35 C180 52, 150 58, 100 48" stroke="#000" stroke-width="4" fill="none"/>
-      <path d="M100 28 C75 10, 25 12, 18 32 C10 55, 55 62, 100 50" stroke="#000" stroke-width="3" fill="none"/>
-      <path d="M100 28 C125 10, 175 12, 182 32 C190 55, 145 62, 100 50" stroke="#000" stroke-width="3" fill="none"/>
-      <!-- Left serpent -->
-      <path d="M100 70 C70 80, 55 100, 75 115 C95 130, 110 125, 100 140 C90 155, 68 155, 72 175 C76 195, 98 195, 100 215 C102 235, 90 248, 100 262" stroke="#000" stroke-width="4" fill="none"/>
-      <!-- Right serpent -->
-      <path d="M100 70 C130 80, 145 100, 125 115 C105 130, 90 125, 100 140 C110 155, 132 155, 128 175 C124 195, 102 195, 100 215 C98 235, 110 248, 100 262" stroke="#000" stroke-width="4" fill="none"/>
-      <!-- Left serpent head -->
-      <ellipse cx="78" cy="68" rx="10" ry="7" stroke="#000" stroke-width="3" transform="rotate(-30 78 68)"/>
-      <line x1="72" y1="63" x2="66" y2="58" stroke="#000" stroke-width="2"/>
-      <line x1="72" y1="68" x2="65" y2="68" stroke="#000" stroke-width="2"/>
-      <!-- Right serpent head -->
-      <ellipse cx="122" cy="68" rx="10" ry="7" stroke="#000" stroke-width="3" transform="rotate(30 122 68)"/>
-      <line x1="128" y1="63" x2="134" y2="58" stroke="#000" stroke-width="2"/>
-      <line x1="128" y1="68" x2="135" y2="68" stroke="#000" stroke-width="2"/>
-      <!-- Top orb / knob -->
-      <circle cx="100" cy="10" r="7" stroke="#000" stroke-width="4"/>
+  <!-- CADUCEUS WATERMARK — strictly inside right 75% Rx column, centered vertically in body area -->
+  <div style="position:absolute;top:0;right:0;bottom:0;left:25%;pointer-events:none;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="240" height="240" fill="none" stroke="#1e293b" stroke-linecap="round" stroke-linejoin="round" opacity="0.08">
+      <!-- Top orb on staff tip -->
+      <circle cx="100" cy="14" r="8" stroke="#1e293b" stroke-width="5" fill="#1e293b"/>
+      <!-- Main vertical staff -->
+      <line x1="100" y1="14" x2="100" y2="288" stroke="#1e293b" stroke-width="6.5"/>
+      <!-- Wings — upper pair (larger, spread wide) -->
+      <path d="M100 46 C88 28, 60 18, 32 24 C14 29, 10 42, 24 50 C38 58, 68 52, 100 56" stroke="#1e293b" stroke-width="4.5" fill="none"/>
+      <path d="M100 46 C112 28, 140 18, 168 24 C186 29, 190 42, 176 50 C162 58, 132 52, 100 56" stroke="#1e293b" stroke-width="4.5" fill="none"/>
+      <!-- Wings — lower pair (secondary feathers) -->
+      <path d="M100 36 C84 16, 48 8, 20 16 C6 22, 6 36, 22 42 C42 50, 76 44, 100 48" stroke="#1e293b" stroke-width="2.8" fill="none"/>
+      <path d="M100 36 C116 16, 152 8, 180 16 C194 22, 194 36, 178 42 C158 50, 124 44, 100 48" stroke="#1e293b" stroke-width="2.8" fill="none"/>
+      <!-- Wing feather detail lines — left -->
+      <path d="M60 28 C54 36, 52 46, 58 52" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+      <path d="M42 32 C36 40, 36 50, 42 56" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+      <path d="M25 36 C20 44, 20 52, 26 58" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+      <!-- Wing feather detail lines — right -->
+      <path d="M140 28 C146 36, 148 46, 142 52" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+      <path d="M158 32 C164 40, 164 50, 158 56" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+      <path d="M175 36 C180 44, 180 52, 174 58" stroke="#1e293b" stroke-width="1.6" fill="none"/>
+      <!-- Left serpent — sinusoidal wrap around staff -->
+      <path d="M100 72
+               C74 80, 60 96, 76 112
+               C92 128, 118 122, 108 140
+               C98 158, 68 158, 74 180
+               C80 200, 108 198, 108 218
+               C108 238, 90 254, 100 272"
+            stroke="#1e293b" stroke-width="4.5" fill="none"/>
+      <!-- Right serpent — mirror wrap -->
+      <path d="M100 72
+               C126 80, 140 96, 124 112
+               C108 128, 82 122, 92 140
+               C102 158, 132 158, 126 180
+               C120 200, 92 198, 92 218
+               C92 238, 110 254, 100 272"
+            stroke="#1e293b" stroke-width="4.5" fill="none"/>
+      <!-- Left serpent head (facing right/inward, near top of staff) -->
+      <ellipse cx="76" cy="70" rx="12" ry="8" stroke="#1e293b" stroke-width="3.5" fill="none" transform="rotate(-25 76 70)"/>
+      <!-- Left serpent tongue -->
+      <line x1="66" y1="66" x2="58" y2="61" stroke="#1e293b" stroke-width="2.2"/>
+      <line x1="66" y1="68" x2="57" y2="69" stroke="#1e293b" stroke-width="2.2"/>
+      <!-- Right serpent head (facing left/inward) -->
+      <ellipse cx="124" cy="70" rx="12" ry="8" stroke="#1e293b" stroke-width="3.5" fill="none" transform="rotate(25 124 70)"/>
+      <!-- Right serpent tongue -->
+      <line x1="134" y1="66" x2="142" y2="61" stroke="#1e293b" stroke-width="2.2"/>
+      <line x1="134" y1="68" x2="143" y2="69" stroke="#1e293b" stroke-width="2.2"/>
+      <!-- Bottom tip of staff — small finial -->
+      <ellipse cx="100" cy="286" rx="5" ry="5" stroke="#1e293b" stroke-width="4" fill="#1e293b"/>
     </svg>
   </div>
 
@@ -7642,6 +7667,109 @@ function closeMobileSidebar() {
     })
   })
 })()
+</script>
+<!-- ══════════════════════════════════════════════════════════════════
+     BULLETPROOF CAPTURE-PHASE HANDLER — View & Delete (all tables)
+     Runs before any bubbling handler; never blocked by inner onclick.
+     ══════════════════════════════════════════════════════════════════ -->
+<script>
+document.addEventListener('click', function(e) {
+  // ── Walk up to the actual button ──────────────────────────────────
+  var btn = e.target
+  while (btn && btn.tagName !== 'BUTTON' && btn.tagName !== 'TD' && btn.tagName !== 'TABLE') {
+    btn = btn.parentElement
+  }
+  if (!btn || btn.tagName !== 'BUTTON') return
+
+  var txt = (btn.textContent || btn.innerText || '').trim()
+
+  // ── Resolve the nearest <tr> ──────────────────────────────────────
+  var row = btn.closest('tr')
+  if (!row) return
+
+  // ── DELETE ────────────────────────────────────────────────────────
+  if (txt === 'Delete') {
+    e.stopPropagation()
+    e.preventDefault()
+
+    // Read identifier from onclick attr as fallback
+    var onclickAttr = btn.getAttribute('onclick') || ''
+    var identifierMatch = onclickAttr.match(/forceDelete\w*\(['"]?([^'")\s]+)['"]?\)/)
+    var identifier = identifierMatch ? identifierMatch[1] : null
+
+    // Which table are we in?
+    var tbody = btn.closest('tbody')
+    var tbodyId = tbody ? tbody.id : ''
+
+    if (tbodyId === 'registry-tbody' || tbodyId === '') {
+      // Patient delete — try to find by identifier extracted, then fall back to UHID cell
+      if (!identifier) {
+        var uhidCell = row.querySelector('.uhid, td:first-child')
+        identifier = uhidCell ? uhidCell.textContent.trim() : null
+      }
+      if (!identifier) return
+      if (typeof window.forceDeletePatient === 'function') {
+        window.forceDeletePatient(identifier)
+      }
+      return
+    }
+
+    if (tbodyId === 'lab-tbody') {
+      if (!identifier) {
+        var idMatch = onclickAttr.match(/['"]?([^'")\s]+)['"]?\)$/)
+        identifier = idMatch ? idMatch[1] : null
+      }
+      if (!identifier) return
+      if (typeof window.forceDeleteLabOrder === 'function') {
+        window.forceDeleteLabOrder(identifier)
+      }
+      return
+    }
+
+    if (tbodyId === 'appt-tbody') {
+      if (!identifier) {
+        var idMatch2 = onclickAttr.match(/['"]?([^'")\s]+)['"]?\)$/)
+        identifier = idMatch2 ? idMatch2[1] : null
+      }
+      if (!identifier) return
+      if (typeof window.forceDeleteAppointment === 'function') {
+        window.forceDeleteAppointment(identifier)
+      }
+      return
+    }
+
+    // OPD queue / generic row delete — remove from queue by UHID
+    var uhidEl = row.querySelector('.uhid')
+    if (uhidEl) {
+      var uhid = uhidEl.textContent.trim()
+      if (typeof window.forceDeleteVisit === 'function') {
+        window.forceDeleteVisit(uhid)
+      }
+    }
+    return
+  }
+
+  // ── VIEW (Patient Details) ────────────────────────────────────────
+  if (txt === 'View') {
+    e.stopPropagation()
+    e.preventDefault()
+
+    var onclickAttr2 = btn.getAttribute('onclick') || ''
+    var idMatch3 = onclickAttr2.match(/viewPatient\(['"]?([^'")\s]+)['"]?\)/)
+    var pid = idMatch3 ? idMatch3[1] : null
+
+    if (!pid) {
+      // fall back: read first cell (UHID) of this row
+      var firstTd = row.querySelector('.uhid, td:first-child')
+      pid = firstTd ? firstTd.textContent.trim() : null
+    }
+
+    if (pid && typeof window.viewPatient === 'function') {
+      window.viewPatient(pid)
+    }
+    return
+  }
+}, true) // ← capture phase
 </script>
 </body>
 </html>
